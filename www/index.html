@@ -1402,7 +1402,7 @@ const Z = {
   fabrica: { tunnel: true, name: 'Túnel da Fábrica', wall: ['#b8323a', '#a62a32'], floor: ['#7a1f28', '#6e1a23'], road: ['#3f5a3a', '#385234'], rumble: ['#ffd84a', '#2f8f4f'], lane: '#ffd84a', light: '#fff1c9', marks: 'centro' }
 };
 
-const VERSAO = '3.4.5';
+const VERSAO = '3.4.6';
 const EDICAO = 'android'; /* o site do iPhone (GitHub Pages) troca para 'ios' na hora de publicar */
 const IOS = EDICAO === 'ios';
 const VERSAO_TXT = VERSAO + (IOS ? ' iOS' : '');
@@ -3599,6 +3599,22 @@ function abaNatOficina(area, N, fi) {
     area.appendChild(b1); area.appendChild(b2);
   }
 }
+function natalParaCasa(t, sentId) {
+  if (!Array.isArray(save.casa)) save.casa = [];
+  if (noCasa() >= casaMax()) {
+    janelaAviso({ gato: gatoNatal(t.id), titulo: 'A Casa está cheia', texto: t.nomeGato + ' pode ser definido como piloto agora e colocado na Casa quando você liberar um espaço.', okTxt: 'Definir como piloto', outroTxt: 'Agora não', outro: () => {}, ok: () => natalPiloto(t, sentId) });
+    return;
+  }
+  save.casa.push({ id: sentId, n: t.nomeGato, r: t.raca, o: t.olhos[0], f: 0, s: t.sexo });
+  salvar(); montarNatal();
+  setTimeout(() => janelaAviso({ gato: gatoNatal(t.id), titulo: t.nomeGato + ' foi para a sua Casa!', texto: 'Ele é um gatinho da casa. Se quiser, depois você pode defini-lo como piloto.', okTxt: 'Oba!' }), 200);
+}
+function natalPiloto(t, sentId) {
+  if (!Array.isArray(save.pilotos)) save.pilotos = [];
+  if (!save.pilotos.some(p => p.id === sentId)) save.pilotos.push({ id: sentId, raca: t.raca, nome: t.nomeGato, sexo: t.sexo, olho: t.olhos[0] });
+  salvar(); montarNatal();
+  setTimeout(() => janelaAviso({ gato: gatoNatal(t.id), titulo: t.nomeGato + ' agora é piloto!', texto: 'Ele já pode ser escolhido na patrulha. Quando tiver espaço na Casa, você pode colocá-lo lá.', okTxt: 'Oba!' }), 200);
+}
 function abaNatColecao(area, N) {
   const tot = NATAIS.filter(t => N.col[t.id]).length;
   area.appendChild(cria('p', 'nota', tot + ' de ' + NATAIS.length + ' gatos natalinos resgatados.'));
@@ -3608,23 +3624,15 @@ function abaNatColecao(area, N) {
     for (const t of NATAIS.filter(x => x.nivelN === tier)) {
       const modo = N.col[t.id] ? 'pego' : N.lib[t.id] ? 'lib' : 'bloq';
       const card = cria('button', 'natalCard ' + modo); card.type = 'button';
-      const sentId = 'natal-col-' + t.id, jaEnviado = Array.isArray(save.pilotos) && save.pilotos.some(p => p.id === sentId), pode = modo !== 'bloq';
+      const sentId = 'natal-col-' + t.id, naCasa = (save.casa || []).some(c => c.id === sentId), jaEnviado = naCasa || (Array.isArray(save.pilotos) && save.pilotos.some(p => p.id === sentId)), pode = modo !== 'bloq';
       card.appendChild(faceNatalCanvas(t, pode ? 'pego' : modo));
       card.appendChild(cria('b', '', modo === 'bloq' ? '???' : t.nomeGato));
       card.appendChild(cria('small', '', modo === 'pego' ? 'Resgatado ×' + N.col[t.id] : modo === 'lib' ? 'Liberado' : 'Ainda não liberado'));
-      if (pode) { const dica = cria('span', 'natalEnviar' + (jaEnviado ? ' feito' : '')); dica.innerHTML = ICO.casa + '<span>' + (jaEnviado ? 'Na sua Casa' : 'Enviar para a Casa') + '</span>'; card.appendChild(dica); }
+      if (pode) { const dica = cria('span', 'natalEnviar' + (jaEnviado ? ' feito' : '')); dica.innerHTML = ICO.casa + '<span>' + (naCasa ? 'Na sua Casa' : jaEnviado ? 'Piloto' : 'Enviar para a Casa') + '</span>'; card.appendChild(dica); }
       card.addEventListener('click', () => {
         if (pode) {
-          if (jaEnviado) { janelaAviso({ gato: gatoNatal(t.id), titulo: t.nomeGato, texto: t.desc + ' Ele já está no seu jogo: escolha-o como piloto ou veja na Casa.', okTxt: 'Fofo!' }); return; }
-          janelaAviso({ gato: gatoNatal(t.id), titulo: t.nomeGato, texto: t.desc + ' Quer enviar ele para a sua Casa no jogo normal? Ele também poderá ser escolhido como piloto.', okTxt: 'Enviar para a Casa', fechar: true, outroTxt: 'Agora não', outro: () => {},
-            ok: () => {
-              if (!Array.isArray(save.pilotos)) save.pilotos = []; if (!Array.isArray(save.casaPilotos)) save.casaPilotos = [];
-              if (save.pilotos.some(p => p.id === sentId)) return;
-              save.pilotos.push({ id: sentId, raca: t.raca, nome: t.nomeGato, sexo: t.sexo, olho: t.olhos[0] });
-              const cabe = noCasa() < casaMax(); if (cabe) save.casaPilotos.push(sentId);
-              salvar(); montarNatal();
-              setTimeout(() => janelaAviso({ gato: gatoNatal(t.id), titulo: t.nomeGato + ' foi para o seu jogo!', texto: cabe ? 'Ele já está morando na sua Casa e pode ser escolhido como piloto.' : 'A Casa está cheia, então ele espera na lista de pilotos.', okTxt: 'Oba!' }), 200);
-            } });
+          if (jaEnviado) { janelaAviso({ gato: gatoNatal(t.id), titulo: t.nomeGato, texto: naCasa ? t.desc + ' Ele mora na sua Casa.' : t.desc + ' Ele já é piloto. Quando tiver espaço na Casa, você pode colocá-lo lá.', okTxt: 'Fofo!' }); return; }
+          janelaAviso({ gato: gatoNatal(t.id), titulo: t.nomeGato, texto: t.desc + ' Quer enviá-lo para a sua Casa? Ele fica como gatinho da casa. Também pode defini-lo como piloto.', okTxt: 'Enviar para a Casa', outroTxt: 'Só como piloto', outro: () => natalPiloto(t, sentId), ok: () => natalParaCasa(t, sentId) });
         }
         else janelaAviso({ ico: 'estrela', titulo: 'Gato natalino', texto: tier === 'dificil' ? 'Este é um dos segredos do Polo Norte.' : 'Continue as missões para liberar.', okTxt: 'Entendi' });
       });
@@ -3664,17 +3672,6 @@ function abaNatAtelie(area, N) {
     const v = valorDoacao(reg), bd = cria('button', 'mini', 'Doar +' + v); bd.type = 'button';
     bd.addEventListener('click', () => { N.atelie = N.atelie.filter(x => x.id !== reg.id); N.moedas += v; N.c.doados = (N.c.doados || 0) + 1; somMoeda(); const f = checarMissoesNatal(); salvar(); montarNatal(); avisarMissoes(f, () => montarNatal()); });
     card.appendChild(bd);
-    if (reg.nat) {
-      const bl = cria('button', 'mini', 'Levar'); bl.type = 'button';
-      bl.addEventListener('click', () => {
-        if (!Array.isArray(save.pilotos)) save.pilotos = [];
-        const id = 'natal-' + reg.id; save.pilotos.push({ id, raca: t.raca, nome: t.nomeGato, sexo: t.sexo, olho: t.olhos[0] });
-        const cabe = noCasa() < casaMax(); if (cabe) save.casaPilotos.push(id);
-        N.atelie = N.atelie.filter(x => x.id !== reg.id); salvar(); montarNatal();
-        janelaAviso({ gato: gatoNatal(t.id), titulo: t.nomeGato + ' foi para o seu jogo!', texto: 'Agora pode ser escolhido como piloto' + (cabe ? ' e já está morando na Casa.' : '. A Casa está cheia, então ele espera na lista de pilotos.'), okTxt: 'Oba!' });
-      });
-      card.appendChild(bl);
-    }
     grade.appendChild(card);
   }
   area.appendChild(grade);
