@@ -1402,7 +1402,7 @@ const Z = {
   fabrica: { tunnel: true, name: 'Túnel da Fábrica', wall: ['#b8323a', '#a62a32'], floor: ['#7a1f28', '#6e1a23'], road: ['#3f5a3a', '#385234'], rumble: ['#ffd84a', '#2f8f4f'], lane: '#ffd84a', light: '#fff1c9', marks: 'centro' }
 };
 
-const VERSAO = '3.4.7';
+const VERSAO = '3.4.8';
 const EDICAO = 'android'; /* o site do iPhone (GitHub Pages) troca para 'ios' na hora de publicar */
 const IOS = EDICAO === 'ios';
 const VERSAO_TXT = VERSAO + (IOS ? ' iOS' : '');
@@ -3311,10 +3311,10 @@ const NREG = [
   { nome: 'Vila dos Elfos', nivel: 3, desc: 'Ruas nevadas entre as casinhas dos ajudantes.', ch: [0.06, 0, 0], cor: ['#2f5fa8', '#9cc0ea'],
     comuns: ['vira-lata preto', 'laranja rajado', 'frajola', 'vira-lata branco', 'tricolor', 'rajado cinza', 'creme'],
     pista: [[90, 0, 'polo'], [60, 2.5, 'polo'], [60, -2.5, 'polo'], [40, 0, 'polo'], [30, 0, 'fabrica'], [80, 4, 'fabrica'], [80, -4, 'fabrica'], [30, 0, 'fabrica'], [80, 0, 'polo'], [50, 3, 'polo'], [50, -3, 'polo'], [60, 0, 'polo']] },
-  { nome: 'Bosque das Renas', nivel: 5, desc: 'Pinheiros altos, trilhas de neve e um brilho rosado no céu.', ch: [0.07, 0.035, 0], cor: ['#6a3f8a', '#f3b7c9'],
+  { nome: 'Bosque das Renas', nivel: 5, desc: 'Pinheiros altos, trilhas de neve e um brilho rosado no céu.', ch: [0.10, 0.05, 0], cor: ['#6a3f8a', '#f3b7c9'],
     comuns: ['frajola', 'tricolor', 'escaminha', 'siamês', 'creme', 'azul russo', 'rajado marrom'],
     pista: [[90, 0, 'renas'], [50, 3.5, 'renas'], [50, -3.5, 'renas'], [50, 3.5, 'renas'], [40, 0, 'renas'], [30, 0, 'fabrica'], [90, -5, 'fabrica'], [90, 5, 'fabrica'], [30, 0, 'fabrica'], [60, -3, 'renas'], [60, 3, 'renas'], [60, 0, 'renas']] },
-  { nome: 'Céu da Estrela Guia', nivel: 7, desc: 'A estrada mais alta do Polo Norte, onde a noite nunca acaba.', ch: [0.08, 0.045, 0.004], cor: ['#0b1240', '#4a4aa0'],
+  { nome: 'Céu da Estrela Guia', nivel: 7, desc: 'A estrada mais alta do Polo Norte, onde a noite nunca acaba.', ch: [0.14, 0.09, 0.02], cor: ['#0b1240', '#4a4aa0'],
     comuns: ['siamês', 'creme', 'ragdoll', 'azul russo', 'british shorthair', 'persa', 'maine coon'],
     pista: [[80, 0, 'guia'], [40, 5, 'guia'], [40, -5, 'guia'], [30, 0, 'fabrica'], [90, 6, 'fabrica'], [90, -6, 'fabrica'], [30, 0, 'fabrica'], [60, 0, 'guia'], [50, -4, 'guia'], [50, 4, 'guia'], [30, 0, 'fabrica'], [100, 0, 'fabrica'], [30, 0, 'fabrica'], [80, 0, 'guia']] }
 ];
@@ -3322,16 +3322,16 @@ const NIVEL_NOME = { facil: 'Fáceis', medio: 'Médios', dificil: 'Difíceis' };
 const DOACAO_NAT = { facil: 5, medio: 10, dificil: 15 };
 const NATAL_FASES = [
   { nome: 'Fábrica de Brinquedos', desc: 'Os brinquedos caíram da fábrica do Papai Noel. Recolha tudo pela estrada!', miss: [
-    { id: 'f1a', txt: 'Recolha 40 brinquedos', k: 'brinq', meta: 40, premio: { gato: 'biscoito', moedas: 10 } },
-    { id: 'f1b', txt: 'Recolha 12 brinquedos numa só patrulha', k: 'brinqRun', meta: 12, premio: { gato: 'elfo', moedas: 15 } },
+    { id: 'f1a', txt: 'Recolha 40 Brinquedos', k: 'brinq', meta: 40, premio: { gato: 'biscoito', moedas: 10 } },
+    { id: 'f1b', txt: 'Recolha 12 Brinquedos numa só patrulha', k: 'brinqRun', meta: 12, premio: { gato: 'elfo', moedas: 15 } },
     { id: 'f1c', txt: 'Doe 25 gatos no Ateliê dos Ajudantes', k: 'doados', meta: 25, premio: { gato: 'bengala', moedas: 20 } }] },
-  { nome: 'Oficina de Embrulho', desc: 'Junte caixas, fitas e laços na estrada e embrulhe os brinquedos na Oficina.', miss: [
-    { id: 'f2a', txt: 'Embrulhe 15 presentes', k: 'embrulhos', meta: 15, premio: { gato: 'rena', regiao: 1, moedas: 25 } },
-    { id: 'f2b', txt: 'Junte 90 peças de embrulho', k: 'pecas', meta: 90, premio: { gato: 'piscapisca', moedas: 30 } },
+  { nome: 'Oficina de Embrulho', desc: 'Junte Caixas, Fitas e Laços na estrada e embrulhe os Brinquedos na Oficina.', miss: [
+    { id: 'f2a', txt: 'Embrulhe 15 Presentes', k: 'embrulhos', meta: 15, premio: { gato: 'rena', regiao: 1, moedas: 25 } },
+    { id: 'f2b', txt: 'Junte 90 Peças de Embrulho', k: 'pecas', meta: 90, premio: { gato: 'piscapisca', moedas: 30 } },
     { id: 'f2c', txt: 'Resgate 6 gatos natalinos fáceis', k: 'faceis', meta: 6, premio: { gato: 'pinheiro', moedas: 35 } }] },
-  { nome: 'Noite da Entrega', desc: 'Passe pelos tapetes das casas para entregar os presentes embrulhados.', miss: [
-    { id: 'f3a', txt: 'Entregue 25 presentes', k: 'entregas', meta: 25, premio: { moedas: 60 } },
-    { id: 'f3b', txt: 'Entregue 8 presentes numa patrulha sem bater', k: 'entregaLimpa', meta: 8, premio: { moedas: 80 } },
+  { nome: 'Noite da Entrega', desc: 'Passe pelos tapetes das casas para entregar os Presentes embrulhados.', miss: [
+    { id: 'f3a', txt: 'Entregue 25 Presentes', k: 'entregas', meta: 25, premio: { moedas: 60 } },
+    { id: 'f3b', txt: 'Entregue 8 Presentes numa patrulha sem bater', k: 'entregaLimpa', meta: 8, premio: { moedas: 80 } },
     { id: 'f3c', txt: 'Resgate 5 gatos natalinos médios', k: 'medios', meta: 5, premio: { gato: 'papainoel', regiao: 2, moedas: 100 } }] }
 ];
 const NATAL_SECRETAS = [
@@ -3340,7 +3340,7 @@ const NATAL_SECRETAS = [
 ];
 const NATAL_LOJA = [
   { id: 'treno', nome: 'Trenó maior', desc: 'Mais 2 vagas no trenó por nível.', precos: [40, 90, 160, 260, 400] },
-  { id: 'sacola', nome: 'Sacola do Noel', desc: 'Chance de recolher 1 a mais em cada brinquedo ou peça.', precos: [60, 140, 280] },
+  { id: 'sacola', nome: 'Sacola do Noel', desc: 'Chance de recolher 1 a mais em cada Brinquedo ou Peça.', precos: [60, 140, 280] },
   { id: 'sino', nome: 'Sino da Sorte', desc: 'Gatos natalinos aparecem um pouco mais.', precos: [80, 180, 350] }
 ];
 const TRENO_CORES = [
@@ -3407,18 +3407,18 @@ function sortearNatal(g) {
     const q = rnd(); let t = 'brinq';
     if (fase === 1) t = q < 0.4 ? 'brinq' : 'peca';
     else if (fase >= 2) t = q < 0.45 ? 'entrega' : q < 0.7 ? 'brinq' : 'peca';
-    g.sp.push({ t, o: faixas[f], hit: false, v: Math.floor(rnd() * 6) });
+    g.sp.push({ t, o: faixas[f], hit: false, v: t === 'brinq' ? Math.floor(rnd() * 6) : Math.floor(rnd() * 3) });
   } else g.sp.push({ t: 'fish', o: faixas[f], hit: false });
 }
 function coletarNatal(s) {
   const N = save.natal, n = 1 + (Math.random() < 0.25 * (N.up.sacola || 0) ? 1 : 0);
-  if (s.t === 'brinq') { N.est.brinq = (N.est.brinq || 0) + n; N.c.brinq = (N.c.brinq || 0) + n; natalRun.brinq += n; pop('+' + n + (n > 1 ? ' brinquedos' : ' brinquedo'), '#ffd84a'); }
-  else { const k = ['caixa', 'fita', 'laco'][s.v || 0]; N.est[k] = (N.est[k] || 0) + n; N.c.pecas = (N.c.pecas || 0) + n; natalRun.pecas += n; pop('+' + n + ' ' + ['caixa', 'fita', 'laço'][s.v || 0] + (n > 1 ? 's' : ''), '#9ad3ff'); }
+  if (s.t === 'brinq') { N.est.brinq = (N.est.brinq || 0) + n; N.c.brinq = (N.c.brinq || 0) + n; natalRun.brinq += n; pop('+' + n + (n > 1 ? ' Brinquedos' : ' Brinquedo'), '#ffd84a'); }
+  else { const k = ['caixa', 'fita', 'laco'][s.v || 0]; N.est[k] = (N.est[k] || 0) + n; N.c.pecas = (N.c.pecas || 0) + n; natalRun.pecas += n; pop('+' + n + ' ' + ['Caixa', 'Fita', 'Laço'][s.v || 0] + (n > 1 ? 's' : ''), '#9ad3ff'); }
   somPlim();
 }
 function entregarNatal() {
   const N = save.natal;
-  if ((N.est.presentes || 0) <= 0) { pop('Sem presentes embrulhados!', '#ffb199'); return; }
+  if ((N.est.presentes || 0) <= 0) { pop('Sem Presentes embrulhados!', '#ffb199'); return; }
   N.est.presentes--; N.c.entregas = (N.c.entregas || 0) + 1; natalRun.entregas++;
   pop('Presente entregue!', '#7ff0b8'); nota(988, 0, 0.09, 0.08, 'triangle'); nota(1568, 0.07, 0.25, 0.07, 'triangle');
 }
@@ -3586,14 +3586,14 @@ function abaNatMissoes(area, N, fi) {
   }
 }
 function abaNatOficina(area, N, fi) {
-  if (fi < 1) { area.appendChild(cria('p', 'nota', 'A Oficina de Embrulho abre na fase 2. Por enquanto, recolha brinquedos na patrulha.')); }
+  if (fi < 1) { area.appendChild(cria('p', 'nota', 'A Oficina de Embrulho abre na fase 2. Por enquanto, recolha Brinquedos na patrulha.')); }
   const est = cria('div', 'natalEstoque');
   for (const [k, nome, cor] of [['brinq', 'Brinquedos', '#ffd84a'], ['caixa', 'Caixas', '#d9a35a'], ['fita', 'Fitas', '#ff6f8f'], ['laco', 'Laços', '#5fd0b8'], ['presentes', 'Presentes', '#ff7a5c']]) {
     const c = cria('div', 'natalEst'); c.style.setProperty('--cor', cor); c.appendChild(cria('b', '', String(N.est[k] || 0))); c.appendChild(cria('small', '', nome)); est.appendChild(c);
   }
   area.appendChild(est);
   if (fi >= 1) {
-    area.appendChild(cria('p', 'nota', 'Cada presente usa 1 brinquedo, 1 caixa, 1 fita e 1 laço. Depois, entregue nas casas durante a fase 3.'));
+    area.appendChild(cria('p', 'nota', 'Cada Presente usa 1 Brinquedo, 1 Caixa, 1 Fita e 1 Laço. Depois, entregue nas casas durante a fase 3.'));
     const pode = Math.min(N.est.brinq || 0, N.est.caixa || 0, N.est.fita || 0, N.est.laco || 0);
     const embrulhar = q => { for (const k of ['brinq', 'caixa', 'fita', 'laco']) N.est[k] -= q; N.est.presentes = (N.est.presentes || 0) + q; N.c.embrulhos = (N.c.embrulhos || 0) + q; somItem(); const f = checarMissoesNatal(); salvar(); montarNatal(); avisarMissoes(f, () => montarNatal()); };
     const b1 = cria('button', 'acao', 'Embrulhar 1 presente'); b1.type = 'button'; b1.disabled = pode < 1; b1.insertAdjacentHTML('afterbegin', ICO.presente); b1.addEventListener('click', () => embrulhar(1));
