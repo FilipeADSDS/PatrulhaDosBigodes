@@ -1402,7 +1402,7 @@ const Z = {
   fabrica: { tunnel: true, name: 'Túnel da Fábrica', wall: ['#b8323a', '#a62a32'], floor: ['#7a1f28', '#6e1a23'], road: ['#3f5a3a', '#385234'], rumble: ['#ffd84a', '#2f8f4f'], lane: '#ffd84a', light: '#fff1c9', marks: 'centro' }
 };
 
-const VERSAO = '3.4.6';
+const VERSAO = '3.4.7';
 const EDICAO = 'android'; /* o site do iPhone (GitHub Pages) troca para 'ios' na hora de publicar */
 const IOS = EDICAO === 'ios';
 const VERSAO_TXT = VERSAO + (IOS ? ' iOS' : '');
@@ -3358,8 +3358,10 @@ function natalInit() {
   if (!Array.isArray(N.cores)) N.cores = ['vermelho'];
   if (!N.cor) N.cor = 'vermelho';
   N.moedas = Math.max(0, N.moedas | 0); N.reg = N.reg | 0;
+  for (const id of Object.keys(N.lib || {})) N.reg = Math.max(N.reg, regDoGato(id));
   return N;
 }
+function regDoGato(id) { const t = NATAL_TIPO[id]; return !t ? 0 : t.nivelN === 'medio' ? 1 : t.nivelN === 'dificil' ? 2 : 0; }
 const natalVagas = () => 8 + 2 * ((save.natal && save.natal.up.treno) || 0);
 const atelieMax = () => 30;
 const valorDoacao = reg => reg.nat ? (DOACAO_NAT[(NATAL_TIPO[reg.nat] || {}).nivelN] || 1) : 1;
@@ -3428,7 +3430,7 @@ function batidaNatal() {
 /* missões: só a fase atual avança; as secretas aparecem depois das 3 fases */
 function aplicarPremioNatal(p, lista) {
   const N = save.natal;
-  if (p.gato && !N.lib[p.gato]) { N.lib[p.gato] = 1; lista.push({ gato: p.gato }); }
+  if (p.gato && !N.lib[p.gato]) { N.lib[p.gato] = 1; lista.push({ gato: p.gato }); N.reg = Math.max(N.reg, regDoGato(p.gato)); }
   if (p.regiao) N.reg = Math.max(N.reg, p.regiao);
   if (p.moedas) N.moedas += p.moedas;
 }
