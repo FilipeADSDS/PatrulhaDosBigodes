@@ -1408,7 +1408,7 @@ const Z = {
   fabrica: { tunnel: true, name: 'Túnel da Fábrica', wall: ['#b8323a', '#a62a32'], floor: ['#7a1f28', '#6e1a23'], road: ['#3f5a3a', '#385234'], rumble: ['#ffd84a', '#2f8f4f'], lane: '#ffd84a', light: '#fff1c9', marks: 'centro' }
 };
 
-const VERSAO = '3.5.0';
+const VERSAO = '3.5.2';
 const EDICAO = 'android'; /* o site do iPhone (GitHub Pages) troca para 'ios' na hora de publicar */
 const IOS = EDICAO === 'ios';
 const VERSAO_TXT = VERSAO + (IOS ? ' iOS' : '');
@@ -3318,35 +3318,35 @@ $('abrirGatos').addEventListener('click', () => { montarGrade(); menu.hidden = t
 $('fecharGatos').addEventListener('click', abrirPreparar);
 /* ================= Evento de Natal (Festival dos Felinos) ================= */
 const NREG = [
-  { nome: 'Vila dos Elfos', nivel: 3, desc: 'Ruas nevadas entre as casinhas dos ajudantes.', ch: [0.06, 0, 0], cor: ['#2f5fa8', '#9cc0ea'],
+  { nome: 'Vila dos Elfos', nivel: 3, desc: 'Ruas nevadas entre as casinhas dos ajudantes. Aqui você recolhe os Brinquedos.', tarefa: 'brinq', ch: [0.06, 0, 0], cor: ['#2f5fa8', '#9cc0ea'],
     comuns: ['vira-lata preto', 'laranja rajado', 'frajola', 'vira-lata branco', 'tricolor', 'rajado cinza', 'creme'],
     pista: [[90, 0, 'polo'], [60, 2.5, 'polo'], [60, -2.5, 'polo'], [40, 0, 'polo'], [30, 0, 'fabrica'], [80, 4, 'fabrica'], [80, -4, 'fabrica'], [30, 0, 'fabrica'], [80, 0, 'polo'], [50, 3, 'polo'], [50, -3, 'polo'], [60, 0, 'polo']] },
-  { nome: 'Bosque das Renas', nivel: 5, desc: 'Pinheiros altos, trilhas de neve e um brilho rosado no céu.', ch: [0.10, 0.05, 0], cor: ['#6a3f8a', '#f3b7c9'],
+  { nome: 'Bosque das Renas', nivel: 5, desc: 'Pinheiros altos e trilhas de neve. Aqui você junta Caixas, Fitas e Laços para embrulhar.', tarefa: 'peca', ch: [0.10, 0.05, 0], cor: ['#6a3f8a', '#f3b7c9'],
     comuns: ['frajola', 'tricolor', 'escaminha', 'siamês', 'creme', 'azul russo', 'rajado marrom'],
     pista: [[90, 0, 'renas'], [50, 3.5, 'renas'], [50, -3.5, 'renas'], [50, 3.5, 'renas'], [40, 0, 'renas'], [30, 0, 'fabrica'], [90, -5, 'fabrica'], [90, 5, 'fabrica'], [30, 0, 'fabrica'], [60, -3, 'renas'], [60, 3, 'renas'], [60, 0, 'renas']] },
-  { nome: 'Cidade das Luzes', nivel: 7, desc: 'Uma cidade inteira no Polo Norte, com casas de todo tipo esperando os presentes.', ch: [0.14, 0.09, 0.02], cor: ['#1b1650', '#c0577a'],
+  { nome: 'Cidade das Luzes', nivel: 7, desc: 'Uma cidade inteira no Polo Norte. Aqui você entrega os Presentes embrulhados nas casas.', tarefa: 'entrega', ch: [0.14, 0.09, 0.02], cor: ['#1b1650', '#c0577a'],
     comuns: ['siamês', 'creme', 'ragdoll', 'azul russo', 'british shorthair', 'persa', 'maine coon'],
     pista: [[80, 0, 'cidadeN'], [40, 5, 'cidadeN'], [40, -5, 'cidadeN'], [60, 0, 'cidadeN'], [90, 6, 'cidadeN'], [90, -6, 'cidadeN'], [60, 0, 'cidadeN'], [60, 0, 'cidadeN'], [50, -4, 'cidadeN'], [50, 4, 'cidadeN'], [60, 0, 'cidadeN'], [100, 0, 'cidadeN'], [60, 0, 'cidadeN'], [80, 0, 'cidadeN']] }
 ];
 const NIVEL_NOME = { facil: 'Fáceis', medio: 'Médios', dificil: 'Difíceis' };
 const DOACAO_NAT = { facil: 5, medio: 10, dificil: 15 };
 const NATAL_FASES = [
-  { nome: 'Fábrica de Brinquedos', desc: 'Os brinquedos caíram da fábrica do Papai Noel. Recolha tudo pela estrada!', miss: [
-    { id: 'f1a', txt: 'Recolha 40 Brinquedos', k: 'brinq', meta: 40, premio: { gato: 'biscoito', moedas: 10 } },
-    { id: 'f1b', txt: 'Recolha 12 Brinquedos numa só patrulha', k: 'brinqRun', meta: 12, premio: { gato: 'elfo', moedas: 15 } },
-    { id: 'f1c', txt: 'Doe 25 gatos no Ateliê dos Ajudantes', k: 'doados', meta: 25, premio: { gato: 'bengala', moedas: 20 } }] },
-  { nome: 'Oficina de Embrulho', desc: 'Junte Caixas, Fitas e Laços na estrada e embrulhe os Brinquedos na Oficina.', miss: [
-    { id: 'f2a', txt: 'Embrulhe 15 Presentes', k: 'embrulhos', meta: 15, premio: { gato: 'rena', regiao: 1, moedas: 25 } },
-    { id: 'f2b', txt: 'Junte 90 Peças de Embrulho', k: 'pecas', meta: 90, premio: { gato: 'piscapisca', moedas: 30 } },
-    { id: 'f2c', txt: 'Resgate 6 gatos natalinos fáceis', k: 'faceis', meta: 6, premio: { gato: 'pinheiro', moedas: 35 } }] },
-  { nome: 'Noite da Entrega', desc: 'Passe pelos tapetes das casas para entregar os Presentes embrulhados.', miss: [
-    { id: 'f3a', txt: 'Entregue 25 Presentes', k: 'entregas', meta: 25, premio: { moedas: 60 } },
-    { id: 'f3b', txt: 'Entregue 8 Presentes numa patrulha sem bater', k: 'entregaLimpa', meta: 8, premio: { moedas: 80 } },
-    { id: 'f3c', txt: 'Resgate 5 gatos natalinos médios', k: 'medios', meta: 5, premio: { gato: 'papainoel', regiao: 2, moedas: 100 } }] }
+  { nome: 'Fábrica de Brinquedos', desc: 'Os brinquedos caíram da fábrica do Papai Noel. Recolha tudo pelas ruas da Vila dos Elfos!', miss: [
+    { id: 'f1a', txt: 'Recolha 60 Brinquedos', k: 'brinq', meta: 60, premio: { gato: 'biscoito', moedas: 15 } },
+    { id: 'f1b', txt: 'Recolha 18 Brinquedos numa só patrulha', k: 'brinqRun', meta: 18, premio: { gato: 'elfo', moedas: 20 } },
+    { id: 'f1c', txt: 'Doe 35 gatos no Ateliê dos Ajudantes', k: 'doados', meta: 35, premio: { gato: 'bengala', moedas: 25 } }] },
+  { nome: 'Oficina de Embrulho', desc: 'No Bosque das Renas, junte Caixas, Fitas e Laços e embrulhe os Brinquedos na Oficina.', miss: [
+    { id: 'f2a', txt: 'Junte 130 Peças de Embrulho', k: 'pecas', meta: 130, premio: { gato: 'rena', moedas: 30 } },
+    { id: 'f2b', txt: 'Junte 25 Peças de Embrulho numa só patrulha', k: 'pecasRun', meta: 25, premio: { gato: 'piscapisca', moedas: 35 } },
+    { id: 'f2c', txt: 'Embrulhe 25 Presentes na Oficina', k: 'embrulhos', meta: 25, premio: { gato: 'pinheiro', moedas: 40 } }] },
+  { nome: 'Noite da Entrega', desc: 'Na Cidade das Luzes, passe pelos tapetes das casas para entregar os Presentes embrulhados.', miss: [
+    { id: 'f3a', txt: 'Entregue 40 Presentes', k: 'entregas', meta: 40, premio: { moedas: 70 } },
+    { id: 'f3b', txt: 'Entregue 12 Presentes numa patrulha sem bater', k: 'entregaLimpa', meta: 12, premio: { moedas: 90 } },
+    { id: 'f3c', txt: 'Resgate 6 gatos natalinos médios', k: 'medios', meta: 6, premio: { gato: 'papainoel', moedas: 120 } }] }
 ];
 const NATAL_SECRETAS = [
-  { id: 's1', dica: 'Uma noite inteira sem tropeços, pelas ruas da cidade, levando alegria de porta em porta.', k: 's1', meta: 1, premio: { gato: 'anjo', moedas: 150 } },
-  { id: 's2', dica: 'Quem divide tudo o que encontra acaba ganhando um amigo bem gelado.', k: 's2', meta: 1, premio: { gato: 'boneco', moedas: 250 } }
+  { id: 's1', dica: 'Algumas entregas são feitas com muito cuidado, sem pressa e sem nenhum tropeço, lá onde as luzes nunca apagam.', k: 's1', meta: 1, premio: { gato: 'anjo', moedas: 150 } },
+  { id: 's2', dica: 'Quem divide tudo o que encontra e acolhe muitos amigos no Ateliê acaba ganhando um companheiro bem gelado.', k: 's2', meta: 1, premio: { gato: 'boneco', moedas: 250 } }
 ];
 const NATAL_LOJA = [
   { id: 'treno', nome: 'Trenó maior', desc: 'Mais 2 vagas no trenó por nível.', precos: [40, 90, 160, 260, 400] },
@@ -3369,6 +3369,7 @@ function natalInit() {
   if (!N.cor) N.cor = 'vermelho';
   N.moedas = Math.max(0, N.moedas | 0); N.reg = N.reg | 0; N.recTempo = Math.max(0, +N.recTempo || 0);
   for (const id of Object.keys(N.lib || {})) N.reg = Math.max(N.reg, regDoGato(id));
+  N.reg = Math.max(N.reg, Math.min(NREG.length - 1, faseNatal()));
   return N;
 }
 function regDoGato(id) { const t = NATAL_TIPO[id]; return !t ? 0 : t.nivelN === 'medio' ? 1 : t.nivelN === 'dificil' ? 2 : 0; }
@@ -3418,9 +3419,7 @@ function sortearNatal(g) {
     if (dif > 0.3 && rnd() < dif * 0.55) g.sp.push({ t: 'pep', o: faixas[(f + 1 + Math.floor(rnd() * 2)) % 3], hit: false });
   }
   else if (sorte < 0.88 + 0.04 * dif) {
-    const q = rnd(); let t = 'brinq';
-    if (fase === 1) t = q < 0.4 ? 'brinq' : 'peca';
-    else if (fase >= 2) t = q < 0.45 ? 'entrega' : q < 0.7 ? 'brinq' : 'peca';
+    const t = NREG[evNatal ? evNatal.r : 0].tarefa || 'brinq';
     g.sp.push({ t, o: faixas[f], hit: false, v: t === 'brinq' ? Math.floor(rnd() * 6) : Math.floor(rnd() * 3) });
   } else g.sp.push({ t: 'fish', o: faixas[f], hit: false });
 }
@@ -3458,6 +3457,8 @@ function checarMissoesNatal() {
       if (fi >= NATAL_FASES.length && m.id === 's2' && !N.feitas.s1) continue;
       if (progMissao(m) >= m.meta) { N.feitas[m.id] = 1; const ganhos = []; aplicarPremioNatal(m.premio, ganhos); feitas.push({ m, ganhos }); mudou = true; }
     }
+    const antes = N.reg; N.reg = Math.max(N.reg, Math.min(NREG.length - 1, faseNatal()));
+    if (N.reg > antes && feitas.length) feitas[feitas.length - 1].abriu = NREG[N.reg].nome;
   }
   return feitas;
 }
@@ -3465,7 +3466,7 @@ function avisarMissoes(feitas, depois) {
   if (!feitas.length) { if (depois) depois(); return; }
   const [f, ...resto] = feitas, secreta = /^s/.test(f.m.id);
   const g = f.ganhos.find(x => x.gato), t = g && NATAL_TIPO[g.gato];
-  const txt = (secreta ? 'Você descobriu um segredo do Polo Norte! ' : '"' + f.m.txt + '" concluída! ') + (t ? t.nomeGato + ' agora pode aparecer na patrulha natalina. ' : '') + (f.m.premio.regiao ? 'Uma região nova abriu no Polo Norte. ' : '') + '+' + f.m.premio.moedas + ' moedas natalinas.';
+  const txt = (secreta ? 'Você descobriu um segredo do Polo Norte! ' : '"' + f.m.txt + '" concluída! ') + (t ? t.nomeGato + ' agora pode aparecer na patrulha natalina. ' : '') + (f.abriu ? 'Fase concluída! A região ' + f.abriu + ' abriu no Polo Norte. ' : '') + '+' + f.m.premio.moedas + ' moedas natalinas.';
   janelaAviso(Object.assign({ titulo: secreta ? 'Missão secreta!' : 'Missão concluída!', texto: txt, okTxt: 'Oba!', ok: () => avisarMissoes(resto, depois) }, t ? { gato: gatoNatal(t.id) } : { ico: 'presente' }));
 }
 /* patrulha natalina */
@@ -3493,6 +3494,7 @@ function terminarNatal() {
   }
   N.moedas += auto;
   N.c.brinqRun = Math.max(N.c.brinqRun || 0, run.brinq);
+  N.c.pecasRun = Math.max(N.c.pecasRun || 0, run.pecas);
   if (!run.batidas) N.c.entregaLimpa = Math.max(N.c.entregaLimpa || 0, run.entregas);
   if (r === 2 && !run.batidas && run.entregas >= 10 && faseNatal() >= NATAL_FASES.length) N.c.s1 = 1;
   const feitas = checarMissoesNatal();
@@ -3567,7 +3569,7 @@ function abaNatPatrulha(area, N) {
   NREG.forEach((R, i) => {
     const ok = i <= N.reg, card = cria('div', 'natalReg' + (ok ? '' : ' trancada'));
     card.style.background = 'linear-gradient(135deg,' + R.cor[0] + ',' + R.cor[1] + ')';
-    const d = cria('div', 'natalRegTxt'); d.appendChild(cria('b', '', ok ? R.nome : '???')); d.appendChild(cria('small', '', ok ? R.desc : (i === 1 ? 'Abre quando os gatos natalinos médios forem liberados.' : 'Abre quando um gato natalino difícil for liberado.')));
+    const d = cria('div', 'natalRegTxt'); d.appendChild(cria('b', '', ok ? R.nome : '???')); d.appendChild(cria('small', '', ok ? R.desc : (i === 1 ? 'Abre quando você concluir a Fase 1 (Fábrica de Brinquedos).' : 'Abre quando você concluir a Fase 2 (Oficina de Embrulho).')));
     card.appendChild(d);
     const b = cria('button', 'acao', ok ? 'Jogar' : 'Bloqueada'); b.type = 'button'; b.disabled = !ok;
     if (ok) { b.insertAdjacentHTML('afterbegin', ICO.play || ''); b.addEventListener('click', () => jogarNatal(i)); } else b.insertAdjacentHTML('afterbegin', ICO.cadeado);
@@ -3982,7 +3984,7 @@ function hudNatal() {
     ctx.beginPath(); ctx.moveTo(cx, cy + cs * 0.55); ctx.bezierCurveTo(cx - cs, cy - cs * 0.1, cx - cs * 0.5, cy - cs * 0.9, cx, cy - cs * 0.35); ctx.bezierCurveTo(cx + cs * 0.5, cy - cs * 0.9, cx + cs, cy - cs * 0.1, cx, cy + cs * 0.55); ctx.fill(); ctx.stroke();
   }
   texto(fmtTempoN(natalRun.t || 0), W / 2 - W * 0.255, y, W * 0.045, '#ffffff');
-  const fase = faseNatal(), t = fase === 0 ? 'Brinq. ' + natalRun.brinq : fase === 1 ? 'Peças ' + natalRun.pecas : 'Presentes ' + (save.natal.est.presentes || 0);
+  const fase = evNatal ? evNatal.r : 0, t = fase === 0 ? 'Brinq. ' + natalRun.brinq : fase === 1 ? 'Peças ' + natalRun.pecas : 'Presentes ' + (save.natal.est.presentes || 0);
   texto(t, W / 2 + W * 0.17, y, W * 0.045, '#fff3df');
 }
 
@@ -11397,6 +11399,12 @@ function montarAdmin() {
   for (const k in liberar) botaoAdm(bx, nomesLib[k], () => { liberar[k](); salvar(); avisoAdm('Pronto: ' + nomesLib[k].toLowerCase()); montarAdmin(); });
   botaoAdm(bx, 'Liberar tudo', () => { for (const k in liberar) liberar[k](); salvar(); avisoAdm('Tudo liberado!'); montarAdmin(); });
 
+  g = grupoAdm(raiz, 'Evento de Natal');
+  bx = cria('div', 'botoesAdm'); g.appendChild(bx);
+  botaoAdm(bx, 'Resetar o evento de Natal', () => {
+    if (!confirm('Apagar todo o progresso do evento de Natal (missões, regiões, coleção natalina, Ateliê natalino, moedas natalinas e recorde)? Os gatos normais não são afetados.')) return;
+    save.natal = {}; natalInit(); salvar(); avisoAdm('Evento de Natal resetado'); montarAdmin();
+  }, true);
   g = grupoAdm(raiz, 'Gatos');
   const lin = cria('label', 'campoAdm'); lin.appendChild(cria('span', '', 'Raça'));
   const sel = cria('select'); for (const t of TIPOS.filter(x => !x.amigo)) { const o = cria('option', '', t.raca + ' (' + t.raridade + ')'); o.value = t.raca; sel.appendChild(o); }
