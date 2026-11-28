@@ -355,6 +355,10 @@ button:focus-visible{outline:3px solid var(--manteiga);outline-offset:2px}
 .natalGrade{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .natalCard{background:#fff;border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--tinta);box-shadow:0 0 0 2px var(--linha),0 3px 0 var(--linha)}
 .natalCard canvas{width:76px;height:76px}.natalCard b{font-size:13px}.natalCard small{font-size:10.5px;font-weight:700;opacity:.6}
+.natalEnviar{display:inline-flex;align-items:center;gap:4px;margin-top:3px;padding:3px 9px 3px 6px;border-radius:999px;background:#ff6fa3;color:#fff;font-size:10.5px;font-weight:800;line-height:1.2}
+.natalEnviar svg{width:14px;height:14px;flex:0 0 auto}
+.natalEnviar.feito{background:#d8f1e4;color:#2c7a52}
+.natalCard.lib{background:linear-gradient(#fff,#fff4d6)}
 .natalCard.pego{background:linear-gradient(#fff,#fff4d6)}.natalCard.bloq{opacity:.7}
 .natalMini{width:44px;height:44px;flex:0 0 auto}
 .atelieTopo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0}
@@ -1398,7 +1402,7 @@ const Z = {
   fabrica: { tunnel: true, name: 'Túnel da Fábrica', wall: ['#b8323a', '#a62a32'], floor: ['#7a1f28', '#6e1a23'], road: ['#3f5a3a', '#385234'], rumble: ['#ffd84a', '#2f8f4f'], lane: '#ffd84a', light: '#fff1c9', marks: 'centro' }
 };
 
-const VERSAO = '3.4.4';
+const VERSAO = '3.4.5';
 const EDICAO = 'android'; /* o site do iPhone (GitHub Pages) troca para 'ios' na hora de publicar */
 const IOS = EDICAO === 'ios';
 const VERSAO_TXT = VERSAO + (IOS ? ' iOS' : '');
@@ -3604,12 +3608,24 @@ function abaNatColecao(area, N) {
     for (const t of NATAIS.filter(x => x.nivelN === tier)) {
       const modo = N.col[t.id] ? 'pego' : N.lib[t.id] ? 'lib' : 'bloq';
       const card = cria('button', 'natalCard ' + modo); card.type = 'button';
-      card.appendChild(faceNatalCanvas(t, modo));
+      const sentId = 'natal-col-' + t.id, jaEnviado = Array.isArray(save.pilotos) && save.pilotos.some(p => p.id === sentId), pode = modo !== 'bloq';
+      card.appendChild(faceNatalCanvas(t, pode ? 'pego' : modo));
       card.appendChild(cria('b', '', modo === 'bloq' ? '???' : t.nomeGato));
-      card.appendChild(cria('small', '', modo === 'pego' ? 'Resgatado ×' + N.col[t.id] : modo === 'lib' ? 'Procure na patrulha' : 'Ainda não liberado'));
+      card.appendChild(cria('small', '', modo === 'pego' ? 'Resgatado ×' + N.col[t.id] : modo === 'lib' ? 'Liberado' : 'Ainda não liberado'));
+      if (pode) { const dica = cria('span', 'natalEnviar' + (jaEnviado ? ' feito' : '')); dica.innerHTML = ICO.casa + '<span>' + (jaEnviado ? 'Na sua Casa' : 'Enviar para a Casa') + '</span>'; card.appendChild(dica); }
       card.addEventListener('click', () => {
-        if (modo === 'pego') janelaAviso({ gato: gatoNatal(t.id), titulo: t.nomeGato, texto: t.desc, okTxt: 'Fofo!' });
-        else if (modo === 'lib') janelaAviso({ ico: 'estrela', titulo: t.nomeGato, texto: 'Já foi liberado! ' + (tier === 'dificil' ? 'Ele é raríssimo e só aparece bem no alto do Polo Norte.' : 'Aparece de vez em quando nas patrulhas natalinas.'), okTxt: 'Entendi' });
+        if (pode) {
+          if (jaEnviado) { janelaAviso({ gato: gatoNatal(t.id), titulo: t.nomeGato, texto: t.desc + ' Ele já está no seu jogo: escolha-o como piloto ou veja na Casa.', okTxt: 'Fofo!' }); return; }
+          janelaAviso({ gato: gatoNatal(t.id), titulo: t.nomeGato, texto: t.desc + ' Quer enviar ele para a sua Casa no jogo normal? Ele também poderá ser escolhido como piloto.', okTxt: 'Enviar para a Casa', fechar: true, outroTxt: 'Agora não', outro: () => {},
+            ok: () => {
+              if (!Array.isArray(save.pilotos)) save.pilotos = []; if (!Array.isArray(save.casaPilotos)) save.casaPilotos = [];
+              if (save.pilotos.some(p => p.id === sentId)) return;
+              save.pilotos.push({ id: sentId, raca: t.raca, nome: t.nomeGato, sexo: t.sexo, olho: t.olhos[0] });
+              const cabe = noCasa() < casaMax(); if (cabe) save.casaPilotos.push(sentId);
+              salvar(); montarNatal();
+              setTimeout(() => janelaAviso({ gato: gatoNatal(t.id), titulo: t.nomeGato + ' foi para o seu jogo!', texto: cabe ? 'Ele já está morando na sua Casa e pode ser escolhido como piloto.' : 'A Casa está cheia, então ele espera na lista de pilotos.', okTxt: 'Oba!' }), 200);
+            } });
+        }
         else janelaAviso({ ico: 'estrela', titulo: 'Gato natalino', texto: tier === 'dificil' ? 'Este é um dos segredos do Polo Norte.' : 'Continue as missões para liberar.', okTxt: 'Entendi' });
       });
       grade.appendChild(card);
