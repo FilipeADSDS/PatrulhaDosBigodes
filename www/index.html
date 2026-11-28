@@ -10,6 +10,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Patrulha">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="shortcut icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -1333,7 +1336,9 @@ input[type=range]{width:100%;height:30px;margin:2px 0 0;accent-color:var(--coral
         <div><b id="nfN">0</b><small>gatos</small></div>
         <div><b id="nfItens">0</b><small>recolhidos</small></div>
         <div><b id="nfEnt">0</b><small>entregas</small></div>
+        <div style="grid-column:1/-1"><b id="nfTempo">0:00</b><small>tempo de patrulha</small></div>
       </div>
+      <p id="nfRec" class="nota fimNota"></p>
       <div id="nfPegos"></div>
       <p id="nfTexto" class="nota fimNota"></p>
       <button class="acao" id="nfJogar" type="button"><span data-ico="play"></span>Jogar de novo</button>
@@ -1399,10 +1404,11 @@ const Z = {
   polo: { tunnel: false, name: 'Vila dos Elfos', sky: ['#1c2f6e', '#9cc0ea'], road: ['#b9d3ec', '#adc8e3'], grass: ['#f4f8fc', '#e6eef7'], rumble: ['#ffffff', '#e0334a'], lane: '#ffffff', marks: 'centro' },
   renas: { tunnel: false, name: 'Bosque das Renas', sky: ['#3a2a6e', '#f3b7c9'], road: ['#c6d6ea', '#bacbe2'], grass: ['#eef5fb', '#e0eaf5'], rumble: ['#ffffff', '#2f9e44'], lane: '#ffd84a', marks: 'duas' },
   guia: { tunnel: false, name: 'Céu da Estrela Guia', sky: ['#070b2e', '#3a3a8a'], road: ['#5a6aa8', '#52619e'], grass: ['#dfe8f7', '#d0dcf0'], rumble: ['#ffd84a', '#ffffff'], lane: '#ffd84a', marks: 'dupla' },
+  cidadeN: { tunnel: false, name: 'Cidade do Polo Norte', sky: ['#0a0f33', '#6a3f7a'], road: ['#4d5066', '#464a5f'], grass: ['#e8eef7', '#dbe4f1'], rumble: ['#ffffff', '#e0334a'], lane: '#ffd84a', marks: 'centro' },
   fabrica: { tunnel: true, name: 'Túnel da Fábrica', wall: ['#b8323a', '#a62a32'], floor: ['#7a1f28', '#6e1a23'], road: ['#3f5a3a', '#385234'], rumble: ['#ffd84a', '#2f8f4f'], lane: '#ffd84a', light: '#fff1c9', marks: 'centro' }
 };
 
-const VERSAO = '3.4.8';
+const VERSAO = '3.5.0';
 const EDICAO = 'android'; /* o site do iPhone (GitHub Pages) troca para 'ios' na hora de publicar */
 const IOS = EDICAO === 'ios';
 const VERSAO_TXT = VERSAO + (IOS ? ' iOS' : '');
@@ -2725,7 +2731,11 @@ function colocarObjetos(nivel) {
   let prox = 46 + Math.floor(rnd() * passo);
   for (const g of segs) {
     g.sp.length = 0;
-    if (!Z[g.zone].tunnel && g.i % 6 === 0) {
+    if (g.zone === 'cidadeN') {
+      const casas = [1, 2, 3, 4, 5, 7, 2, 3, 5, 4, 7], enf = [0, 6, 8, 0, 6, 0], lado = g.i % 2 ? 1 : -1, m = g.i % 4;
+      g.sp.push({ t: 'tree', o: lado * (2.55 + rnd() * 0.25), v: casas[Math.floor(rnd() * casas.length)] });
+      g.sp.push({ t: 'tree', o: -lado * (1.55 + rnd() * 0.2), v: enf[Math.floor(rnd() * enf.length)] });
+    } else if (!Z[g.zone].tunnel && g.i % 6 === 0) {
       const nv = g.zone === 'cidade' ? 8 : 4;
       g.sp.push({ t: 'tree', o: -(1.7 + rnd() * 0.9), v: Math.floor(rnd() * nv) });
       g.sp.push({ t: 'tree', o: 1.7 + rnd() * 0.9, v: Math.floor(rnd() * nv) });
@@ -3164,7 +3174,7 @@ $('confirmarGato').addEventListener('click', () => { telaGatos.hidden = true; ab
 function comecarFase() {
   $('telaPreparar').hidden = true; $('natalFim').hidden = true;
   if (!evNatal && pistaDe === 'natal') { construirPista(regiaoAtual()); pistaDe = 'normal'; volCache = null; }
-  if (evNatal) { limite = natalVagas(); natalRun = { brinq: 0, pecas: 0, entregas: 0, batidas: 0 }; }
+  if (evNatal) { limite = natalVagas(); natalRun = { brinq: 0, pecas: 0, entregas: 0, batidas: 0, t: 0 }; }
   else limite = Math.max(1, Math.min(vagasCarro(), cap() - adultos() + (bercoOk() ? Math.max(0, bercoMax() - filhotesN()) : 0)));
   pararMusica(1.0);
   colocarObjetos(regiaoAtual().nivel);
@@ -3314,9 +3324,9 @@ const NREG = [
   { nome: 'Bosque das Renas', nivel: 5, desc: 'Pinheiros altos, trilhas de neve e um brilho rosado no céu.', ch: [0.10, 0.05, 0], cor: ['#6a3f8a', '#f3b7c9'],
     comuns: ['frajola', 'tricolor', 'escaminha', 'siamês', 'creme', 'azul russo', 'rajado marrom'],
     pista: [[90, 0, 'renas'], [50, 3.5, 'renas'], [50, -3.5, 'renas'], [50, 3.5, 'renas'], [40, 0, 'renas'], [30, 0, 'fabrica'], [90, -5, 'fabrica'], [90, 5, 'fabrica'], [30, 0, 'fabrica'], [60, -3, 'renas'], [60, 3, 'renas'], [60, 0, 'renas']] },
-  { nome: 'Céu da Estrela Guia', nivel: 7, desc: 'A estrada mais alta do Polo Norte, onde a noite nunca acaba.', ch: [0.14, 0.09, 0.02], cor: ['#0b1240', '#4a4aa0'],
+  { nome: 'Cidade das Luzes', nivel: 7, desc: 'Uma cidade inteira no Polo Norte, com casas de todo tipo esperando os presentes.', ch: [0.14, 0.09, 0.02], cor: ['#1b1650', '#c0577a'],
     comuns: ['siamês', 'creme', 'ragdoll', 'azul russo', 'british shorthair', 'persa', 'maine coon'],
-    pista: [[80, 0, 'guia'], [40, 5, 'guia'], [40, -5, 'guia'], [30, 0, 'fabrica'], [90, 6, 'fabrica'], [90, -6, 'fabrica'], [30, 0, 'fabrica'], [60, 0, 'guia'], [50, -4, 'guia'], [50, 4, 'guia'], [30, 0, 'fabrica'], [100, 0, 'fabrica'], [30, 0, 'fabrica'], [80, 0, 'guia']] }
+    pista: [[80, 0, 'cidadeN'], [40, 5, 'cidadeN'], [40, -5, 'cidadeN'], [60, 0, 'cidadeN'], [90, 6, 'cidadeN'], [90, -6, 'cidadeN'], [60, 0, 'cidadeN'], [60, 0, 'cidadeN'], [50, -4, 'cidadeN'], [50, 4, 'cidadeN'], [60, 0, 'cidadeN'], [100, 0, 'cidadeN'], [60, 0, 'cidadeN'], [80, 0, 'cidadeN']] }
 ];
 const NIVEL_NOME = { facil: 'Fáceis', medio: 'Médios', dificil: 'Difíceis' };
 const DOACAO_NAT = { facil: 5, medio: 10, dificil: 15 };
@@ -3335,7 +3345,7 @@ const NATAL_FASES = [
     { id: 'f3c', txt: 'Resgate 5 gatos natalinos médios', k: 'medios', meta: 5, premio: { gato: 'papainoel', regiao: 2, moedas: 100 } }] }
 ];
 const NATAL_SECRETAS = [
-  { id: 's1', dica: 'Uma noite inteira sem tropeços, lá no alto, levando alegria de porta em porta.', k: 's1', meta: 1, premio: { gato: 'anjo', moedas: 150 } },
+  { id: 's1', dica: 'Uma noite inteira sem tropeços, pelas ruas da cidade, levando alegria de porta em porta.', k: 's1', meta: 1, premio: { gato: 'anjo', moedas: 150 } },
   { id: 's2', dica: 'Quem divide tudo o que encontra acaba ganhando um amigo bem gelado.', k: 's2', meta: 1, premio: { gato: 'boneco', moedas: 250 } }
 ];
 const NATAL_LOJA = [
@@ -3357,7 +3367,7 @@ function natalInit() {
   if (!Array.isArray(N.atelie)) N.atelie = [];
   if (!Array.isArray(N.cores)) N.cores = ['vermelho'];
   if (!N.cor) N.cor = 'vermelho';
-  N.moedas = Math.max(0, N.moedas | 0); N.reg = N.reg | 0;
+  N.moedas = Math.max(0, N.moedas | 0); N.reg = N.reg | 0; N.recTempo = Math.max(0, +N.recTempo || 0);
   for (const id of Object.keys(N.lib || {})) N.reg = Math.max(N.reg, regDoGato(id));
   return N;
 }
@@ -3398,12 +3408,16 @@ function gatoNatalSorteado() {
 function sortearNatal(g) {
   const rnd = Math.random, faixas = [-0.66, 0, 0.66], f = Math.floor(rnd() * 3), sorte = rnd(), fase = faseNatal();
   g.sp = g.sp.filter(o => o.t === 'tree');
+  const dif = Math.min(1, ((natalRun && natalRun.t) || 0) / 240), limPep = 0.42 + 0.18 + 0.16 * dif;
   if (sorte < 0.42) {
     const ga = gatoNatalSorteado() || gatoComumNatal();
     g.sp.push({ t: 'cat', o: faixas[f], hit: false, g: ga, mv: rnd() < 0.5 ? 0.4 : 0, ph: rnd() * 6.28, f: 1 + rnd() * 1.4 });
-    if (rnd() < 0.38) g.sp.push({ t: 'pep', o: faixas[(f + 1 + Math.floor(rnd() * 2)) % 3], hit: false });
-  } else if (sorte < 0.6) g.sp.push({ t: 'pep', o: faixas[f], hit: false });
-  else if (sorte < 0.88) {
+    if (rnd() < 0.38 + 0.4 * dif) g.sp.push({ t: 'pep', o: faixas[(f + 1 + Math.floor(rnd() * 2)) % 3], hit: false });
+  } else if (sorte < limPep) {
+    g.sp.push({ t: 'pep', o: faixas[f], hit: false });
+    if (dif > 0.3 && rnd() < dif * 0.55) g.sp.push({ t: 'pep', o: faixas[(f + 1 + Math.floor(rnd() * 2)) % 3], hit: false });
+  }
+  else if (sorte < 0.88 + 0.04 * dif) {
     const q = rnd(); let t = 'brinq';
     if (fase === 1) t = q < 0.4 ? 'brinq' : 'peca';
     else if (fase >= 2) t = q < 0.45 ? 'entrega' : q < 0.7 ? 'brinq' : 'peca';
@@ -3485,6 +3499,8 @@ function terminarNatal() {
   salvar();
   /* tela de fim */
   $('nfTitulo').textContent = run.batidas >= 3 ? 'O trenó quebrou!' : pegos.length >= limite ? 'Trenó cheio!' : 'Patrulha encerrada';
+  { const t = run.t || 0, novo = t > N.recTempo + 0.5; if (novo) N.recTempo = t; salvar();
+    $('nfTempo').textContent = fmtTempoN(t); $('nfRec').textContent = novo ? 'Novo recorde de tempo!' : 'Recorde de tempo: ' + fmtTempoN(N.recTempo); $('nfRec').style.fontWeight = novo ? '800' : ''; }
   $('nfN').textContent = pegos.length; $('nfItens').textContent = run.brinq + run.pecas; $('nfEnt').textContent = run.entregas;
   const cx = $('nfPegos'); cx.textContent = '';
   const nats = pegos.filter(g => g.natal), com = pegos.filter(g => !g.natal);
@@ -3547,7 +3563,7 @@ function montarNatal() {
   ({ patrulha: abaNatPatrulha, missoes: abaNatMissoes, oficina: abaNatOficina, colecao: abaNatColecao, atelie: abaNatAtelie, loja: abaNatLoja })[natalAba](area, N, fi);
 }
 function abaNatPatrulha(area, N) {
-  area.appendChild(cria('p', 'nota', 'Trenó com ' + natalVagas() + ' vagas · 3 batidas encerram a patrulha.'));
+  area.appendChild(cria('p', 'nota', 'Trenó com ' + natalVagas() + ' vagas · 3 batidas encerram a patrulha.' + (N.recTempo ? ' Recorde de tempo: ' + fmtTempoN(N.recTempo) + '.' : '')));
   NREG.forEach((R, i) => {
     const ok = i <= N.reg, card = cria('div', 'natalReg' + (ok ? '' : ' trancada'));
     card.style.background = 'linear-gradient(135deg,' + R.cor[0] + ',' + R.cor[1] + ')';
@@ -3743,6 +3759,118 @@ function entregaItem(x, y, s) {
   ctx.fillStyle = '#ffd84a'; ctx.fillRect(x - r * 0.2, by - r, r * 0.4, r * 2); ctx.fillRect(x - r, by - r * 0.2, r * 2, r * 0.4);
   ctx.strokeStyle = '#ffd84a'; ctx.lineWidth = Math.max(1, s * 0.02); ctx.beginPath(); ctx.moveTo(x, by + r * 1.3); ctx.lineTo(x, y - s * 0.07); ctx.stroke();
 }
+/* ---- Cidade do Polo Norte (3ª região do evento) ---- */
+function posteNatal(x, y, s) {
+  if (s < 3) return;
+  const lw = Math.max(1, s * 0.012);
+  ctx.strokeStyle = '#2a2230'; ctx.lineWidth = lw; ctx.fillStyle = '#3d4258';
+  ctx.fillRect(x - s * 0.012, y - s * 0.46, s * 0.024, s * 0.46); ctx.strokeRect(x - s * 0.012, y - s * 0.46, s * 0.024, s * 0.46);
+  const lx = x + s * 0.07;
+  ctx.beginPath(); ctx.moveTo(x, y - s * 0.46); ctx.quadraticCurveTo(x, y - s * 0.53, lx, y - s * 0.5); ctx.stroke();
+  const g = ctx.createRadialGradient(lx, y - s * 0.46, 0, lx, y - s * 0.46, s * 0.2); g.addColorStop(0, 'rgba(255,230,150,.65)'); g.addColorStop(1, 'rgba(255,230,150,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(lx, y - s * 0.46, s * 0.2, 0, 7); ctx.fill();
+  ctx.fillStyle = '#fff1b8'; ctx.beginPath(); ctx.arc(lx, y - s * 0.46, s * 0.035, 0, 7); ctx.fill(); ctx.stroke();
+  if (s > 8) for (let q = 0; q < 5; q++) { ctx.fillStyle = ['#ff6f6f', '#ffd84a', '#5fd0b8', '#ff8fb3', '#8cc4f0'][q]; ctx.globalAlpha = Math.sin(relogio * 4 + q * 1.3) > -0.2 ? 1 : 0.4; ctx.beginPath(); ctx.arc(x - s * 0.1 + q * s * 0.05, y - s * 0.3 - Math.sin(q / 4 * Math.PI) * s * 0.03, s * 0.01, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1;
+}
+const CASAS_CIDADE = {
+  2: { w: 0.40, h: 0.34, cor: '#6fa8dc', and: 2, telhado: 'duas', porta: '#6b3a1d' },
+  3: { w: 0.32, h: 0.66, cor: '#d49a74', and: 5, telhado: 'plano', porta: '#3a5a8a' },
+  4: { w: 0.46, h: 0.30, cor: '#f2d19a', and: 1, telhado: 'toldo', porta: '#8a4a2a', toldo: ['#e0334a', '#ffffff'] },
+  5: { w: 0.44, h: 0.38, cor: '#b38ce0', and: 2, telhado: 'plano', porta: '#ffd84a', toldo: ['#5fd0b8', '#ffffff'], estrela: true },
+  7: { w: 0.38, h: 0.32, cor: '#f0c75a', and: 2, telhado: 'duas', porta: '#7a3a2a', chamine: true }
+};
+function casaCidade(x, y, s, v) {
+  if (s < 3) return;
+  const d = CASAS_CIDADE[v] || CASAS_CIDADE[2], w = s * d.w, h = s * d.h, lw = Math.max(1, s * 0.006), x0 = x - w / 2;
+  ctx.strokeStyle = '#2a2230'; ctx.lineWidth = lw; ctx.lineJoin = 'round';
+  /* neve no chão e sombra */
+  ctx.fillStyle = 'rgba(40,50,90,.18)'; ctx.beginPath(); ctx.ellipse(x, y, w * 0.62, w * 0.07, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(x, y, w * 0.58, w * 0.05, 0, Math.PI, 0); ctx.fill();
+  if (d.chamine) {
+    const cx = x0 + w * 0.7, cy = y - h - w * 0.4;
+    ctx.fillStyle = '#8a3a34'; ctx.fillRect(cx, cy, w * 0.13, w * 0.32); ctx.strokeRect(cx, cy, w * 0.13, w * 0.32);
+    ctx.fillStyle = '#fff'; ctx.fillRect(cx - w * 0.01, cy - w * 0.025, w * 0.15, w * 0.03);
+    ctx.fillStyle = 'rgba(255,255,255,.55)'; for (let q = 0; q < 3; q++) { const e = (relogio * 0.35 + q / 3) % 1; ctx.beginPath(); ctx.arc(cx + w * 0.065 + e * w * 0.1, cy - w * 0.05 - e * w * 0.3, w * (0.03 + e * 0.05), 0, 7); ctx.fill(); }
+  }
+  ctx.fillStyle = d.cor; ctx.fillRect(x0, y - h, w, h); ctx.strokeRect(x0, y - h, w, h);
+  /* faixa de tijolos / tábuas */
+  ctx.strokeStyle = 'rgba(42,34,48,.22)'; ctx.lineWidth = Math.max(1, s * 0.004);
+  for (let q = 1; q < Math.round(h / (s * 0.045)); q++) { ctx.beginPath(); ctx.moveTo(x0, y - q * s * 0.045); ctx.lineTo(x0 + w, y - q * s * 0.045); ctx.stroke(); }
+  ctx.strokeStyle = '#2a2230'; ctx.lineWidth = lw;
+  if (d.telhado === 'duas') {
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(x0 - w * 0.12, y - h); ctx.lineTo(x, y - h - w * 0.5); ctx.lineTo(x0 + w * 1.12, y - h); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#c6d6ea'; ctx.beginPath(); ctx.moveTo(x0 - w * 0.12, y - h); ctx.lineTo(x0 + w * 1.12, y - h); ctx.lineTo(x0 + w * 1.04, y - h - w * 0.04); ctx.lineTo(x0 - w * 0.04, y - h - w * 0.04); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ffd84a'; ctx.beginPath(); ctx.arc(x, y - h - w * 0.2, w * 0.07, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#2a2230'; ctx.beginPath(); ctx.moveTo(x - w * 0.07, y - h - w * 0.2); ctx.lineTo(x + w * 0.07, y - h - w * 0.2); ctx.moveTo(x, y - h - w * 0.27); ctx.lineTo(x, y - h - w * 0.13); ctx.stroke();
+  } else {
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(x0 - w * 0.05, y - h - w * 0.09, w * 1.1, w * 0.1); ctx.strokeRect(x0 - w * 0.05, y - h - w * 0.09, w * 1.1, w * 0.1);
+    for (let q = 0; q < 4; q++) { ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(x0 + w * (0.12 + q * 0.25), y - h - w * 0.09, w * 0.05, Math.PI, 0); ctx.fill(); }
+    ctx.fillStyle = '#6a7090'; ctx.fillRect(x0 + w * 0.12, y - h - w * 0.2, w * 0.1, w * 0.11); ctx.strokeRect(x0 + w * 0.12, y - h - w * 0.2, w * 0.1, w * 0.11);
+  }
+  const linhas = d.and, cols = d.w > 0.36 ? 3 : 2, ww = w * (cols === 3 ? 0.17 : 0.24), hh = Math.min(h / (linhas + 0.9) * 0.6, s * 0.11);
+  for (let a = 0; a < linhas; a++) for (let c = 0; c < cols; c++) {
+    if (a === 0 && c === Math.floor(cols / 2)) continue;
+    const wx = x0 + w * ((c + 0.5) / cols) - ww / 2, wy = y - h + h * 0.08 + a * (h * 0.78 / linhas);
+    const acesa = Math.sin(relogio * 0.7 + a * 3 + c * 5 + x * 0.003) > -0.6;
+    if (acesa) { const g = ctx.createRadialGradient(wx + ww / 2, wy + hh / 2, 0, wx + ww / 2, wy + hh / 2, ww); g.addColorStop(0, 'rgba(255,226,122,.5)'); g.addColorStop(1, 'rgba(255,226,122,0)'); ctx.fillStyle = g; ctx.fillRect(wx - ww * 0.5, wy - hh * 0.5, ww * 2, hh * 2); }
+    ctx.fillStyle = acesa ? '#ffe27a' : '#5a5a7a'; ctx.fillRect(wx, wy, ww, hh); ctx.strokeRect(wx, wy, ww, hh);
+    ctx.beginPath(); ctx.moveTo(wx + ww / 2, wy); ctx.lineTo(wx + ww / 2, wy + hh); ctx.moveTo(wx, wy + hh / 2); ctx.lineTo(wx + ww, wy + hh / 2); ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(wx - ww * 0.08, wy + hh, ww * 1.16, hh * 0.14);
+    if (v === 2 || v === 7) { ctx.fillStyle = '#b8453a'; ctx.fillRect(wx - ww * 0.3, wy, ww * 0.25, hh); ctx.fillRect(wx + ww * 1.05, wy, ww * 0.25, hh); }
+  }
+  const pw = w * 0.22, ph = Math.min(h * 0.46, s * 0.2);
+  ctx.fillStyle = d.porta; ctx.fillRect(x - pw / 2, y - ph, pw, ph); ctx.strokeRect(x - pw / 2, y - ph, pw, ph);
+  ctx.fillStyle = '#ffd84a'; ctx.beginPath(); ctx.arc(x + pw * 0.28, y - ph * 0.45, s * 0.008, 0, 7); ctx.fill();
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(x - pw * 0.7, y - s * 0.012, pw * 1.4, s * 0.016);
+  ctx.strokeStyle = '#2f8f4f'; ctx.lineWidth = Math.max(1, s * 0.01); ctx.beginPath(); ctx.arc(x, y - ph * 0.72, pw * 0.26, 0, 7); ctx.stroke();
+  ctx.fillStyle = '#e0334a'; ctx.beginPath(); ctx.arc(x, y - ph * 0.72 - pw * 0.26, s * 0.01, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#2a2230'; ctx.lineWidth = lw;
+  if (d.toldo) {
+    const ty = y - h * 0.5, tw = w * 1.04, n = 8;
+    for (let q = 0; q < n; q++) { ctx.fillStyle = d.toldo[q % 2]; ctx.beginPath(); ctx.moveTo(x0 - w * 0.02 + q * tw / n, ty); ctx.lineTo(x0 - w * 0.02 + (q + 1) * tw / n, ty); ctx.lineTo(x0 - w * 0.02 + (q + 1) * tw / n, ty + h * 0.12); ctx.quadraticCurveTo(x0 - w * 0.02 + (q + 0.5) * tw / n, ty + h * 0.19, x0 - w * 0.02 + q * tw / n, ty + h * 0.12); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  }
+  if (d.estrela) { ctx.fillStyle = '#ffd84a'; caminhoEstrela(ctx, x, y - h - w * 0.22, w * 0.14, w * 0.06); ctx.fill(); ctx.stroke(); }
+  if (v === 2 || v === 7) { /* cerquinha */
+    ctx.fillStyle = '#ffffff'; for (let q = 0; q < 9; q++) { const px = x0 - w * 0.05 + q * w * 0.125; ctx.fillRect(px, y - s * 0.07, w * 0.05, s * 0.07); ctx.strokeRect(px, y - s * 0.07, w * 0.05, s * 0.07); }
+    ctx.fillRect(x0 - w * 0.05, y - s * 0.055, w * 1.05, s * 0.012);
+  }
+  if (v === 5) { /* vitrine com brinquedos */
+    ctx.fillStyle = '#ff7a5c'; ctx.fillRect(x0 + w * 0.08, y - s * 0.075, s * 0.03, s * 0.03); ctx.fillStyle = '#5fb0f0'; ctx.fillRect(x0 + w * 0.82, y - s * 0.075, s * 0.03, s * 0.03);
+  }
+  /* luzinhas no beiral */
+  for (let q = 0; q <= 10; q++) { ctx.fillStyle = ['#ff6f6f', '#ffd84a', '#5fd0b8', '#ff8fb3'][q % 4]; ctx.globalAlpha = Math.sin(relogio * 4 + q * 0.9) > -0.1 ? 1 : 0.35; ctx.beginPath(); ctx.arc(x0 + q * w / 10, y - h + s * 0.014 + Math.sin(q / 10 * Math.PI) * s * 0.012, s * 0.008, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1;
+}
+function fundoCidadeN(desl) {
+  let sd = 9; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  for (let q = 0; q < 46; q++) { const sx = rnd() * W, sy = rnd() * HOR * 0.7; ctx.globalAlpha = 0.35 + 0.5 * Math.abs(Math.sin(relogio * 1.5 + q)); ctx.fillStyle = '#fff'; ctx.fillRect(sx, sy, Math.max(1, W * 0.004), Math.max(1, W * 0.004)); }
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = 'rgba(120,255,190,.16)'; ctx.lineWidth = W * 0.05; ctx.lineCap = 'round'; ctx.beginPath();
+  for (let x = -20; x <= W + 20; x += 10) { const y = HOR * 0.2 + Math.sin(x * 0.011 + relogio * 0.5) * W * 0.03; x === -20 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke();
+  ctx.fillStyle = '#fff8dc'; ctx.beginPath(); ctx.arc(W * 0.82, HOR * 0.22, W * 0.034, 0, 7); ctx.fill();
+  const camada = (vel, base, alt, cor, luz, seed, esp) => {
+    const per = W * 1.6; let s2 = seed; const r2 = () => (s2 = (s2 * 16807) % 2147483647) / 2147483647;
+    let x = -(((desl * vel) % per) + per) % per - W * 0.2;
+    while (x < W * 1.2) {
+      const bw = W * (0.06 + r2() * 0.05), bh = alt * (0.6 + r2() * 0.8), tipo = r2();
+      ctx.fillStyle = cor; ctx.fillRect(x, base - bh, bw, bh);
+      ctx.fillStyle = '#eef4fb'; if (tipo < 0.5) ctx.fillRect(x - 1, base - bh - W * 0.006, bw + 2, W * 0.008); else { ctx.beginPath(); ctx.moveTo(x - bw * 0.06, base - bh); ctx.lineTo(x + bw / 2, base - bh - bw * 0.5); ctx.lineTo(x + bw * 1.06, base - bh); ctx.closePath(); ctx.fill(); }
+      const cols = Math.max(2, Math.round(bw / (W * 0.022))), lin = Math.max(2, Math.round(bh / (W * 0.03)));
+      for (let a = 0; a < lin; a++) for (let c = 0; c < cols; c++) { if (r2() < 0.35) continue; ctx.fillStyle = luz; ctx.globalAlpha = 0.65 + 0.3 * Math.sin(relogio + a * 2 + c + x); ctx.fillRect(x + bw * (c + 0.25) / cols, base - bh + W * 0.012 + a * (bh - W * 0.02) / lin, bw / cols * 0.5, (bh - W * 0.02) / lin * 0.5); }
+      ctx.globalAlpha = 1; x += bw + W * (0.004 + r2() * (esp || 0.01));
+    }
+  };
+  camada(0.25, HOR, W * 0.13, '#1d2450', '#ffd877', 11, 0.012);
+  /* torre do relógio com estrela */
+  const tx = (((W * 0.3 + desl * 0.45) % (W * 1.8)) + W * 1.8) % (W * 1.8) - W * 0.3, tw = W * 0.05, th = W * 0.2;
+  ctx.fillStyle = '#34305f'; ctx.fillRect(tx - tw / 2, HOR - th, tw, th);
+  ctx.fillStyle = '#eef4fb'; ctx.beginPath(); ctx.moveTo(tx - tw * 0.65, HOR - th); ctx.lineTo(tx, HOR - th - tw * 0.9); ctx.lineTo(tx + tw * 0.65, HOR - th); ctx.fill();
+  ctx.fillStyle = '#fff1c9'; ctx.beginPath(); ctx.arc(tx, HOR - th * 0.72, tw * 0.3, 0, 7); ctx.fill();
+  ctx.fillStyle = '#ffd84a'; caminhoEstrela(ctx, tx, HOR - th - tw * 1.05, tw * 0.25, tw * 0.1); ctx.fill();
+  camada(0.7, HOR + W * 0.012, W * 0.085, '#2a3470', '#ffe9a0', 23, 0.02);
+  ctx.fillStyle = '#eaf2f9'; ctx.fillRect(0, HOR - 1, W, W * 0.03);
+}
 function pinheiroLuzes(x, y, s) {
   pinheiro(x, y, s);
   if (s < 8) return;
@@ -3845,6 +3973,7 @@ function corpoNatal(x, y, rx, ry, s, g) {
   else if (n === 'boneco') { ctx.fillStyle = '#2a2230'; for (let q = 0; q < 3; q++) { ctx.beginPath(); ctx.arc(x, y - ry * 0.4 + q * ry * 0.4, rx * 0.12, 0, 7); ctx.fill(); } }
 }
 /* placar na pista: vidas e o que já recolheu */
+function fmtTempoN(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 function hudNatal() {
   if (!evNatal || !natalRun || (state !== 'play' && state !== 'freando')) return;
   const escala = W / Math.max(1, stage.clientWidth), y = Math.max(H * 0.15, 96 * escala) + W * 0.04, cs = W * 0.03;
@@ -3852,6 +3981,7 @@ function hudNatal() {
     const cx = W / 2 - W * 0.16 + q * W * 0.07, cy = y; ctx.fillStyle = q < 3 - natalRun.batidas ? '#ff5d73' : 'rgba(60,50,70,.55)'; ctx.strokeStyle = 'rgba(42,34,48,.85)'; ctx.lineWidth = Math.max(1, W * 0.004);
     ctx.beginPath(); ctx.moveTo(cx, cy + cs * 0.55); ctx.bezierCurveTo(cx - cs, cy - cs * 0.1, cx - cs * 0.5, cy - cs * 0.9, cx, cy - cs * 0.35); ctx.bezierCurveTo(cx + cs * 0.5, cy - cs * 0.9, cx + cs, cy - cs * 0.1, cx, cy + cs * 0.55); ctx.fill(); ctx.stroke();
   }
+  texto(fmtTempoN(natalRun.t || 0), W / 2 - W * 0.255, y, W * 0.045, '#ffffff');
   const fase = faseNatal(), t = fase === 0 ? 'Brinq. ' + natalRun.brinq : fase === 1 ? 'Peças ' + natalRun.pecas : 'Presentes ' + (save.natal.est.presentes || 0);
   texto(t, W / 2 + W * 0.17, y, W * 0.045, '#fff3df');
 }
@@ -4141,6 +4271,7 @@ function update(dt) {
   }
 
   tempo += dt;
+  if (evNatal && natalRun && state === 'play') natalRun.t = tempo;
   if (imaT > 0) imaT = Math.max(0, imaT - dt);
   if (escovaT > 0) escovaT = Math.max(0, escovaT - dt);
   if (guizoT > 0) guizoT = Math.max(0, guizoT - dt);
@@ -4153,7 +4284,7 @@ function update(dt) {
   px += dir * 3.4 * dt * (0.55 + 0.45 * sp);
   px -= sg.curve * 0.15 * sp * sp * dt;
 
-  let teto = (boostT > 0 ? MAXS * 1.3 : MAXS) * (1 + Math.min(0.2, tempo / DURACAO * 0.2)) * (1 - Math.min(0.14, Math.abs(sg.curve) * 0.022));
+  let teto = (boostT > 0 ? MAXS * 1.3 : MAXS) * (evNatal ? 1 + Math.min(0.35, tempo * 0.0016) : 1 + Math.min(0.2, tempo / DURACAO * 0.2)) * (1 - Math.min(0.14, Math.abs(sg.curve) * 0.022));
   const tunel = Z[sg.zone].tunnel;
   if (tunel) {
     if (Math.abs(px) > 1.1) {
@@ -4747,6 +4878,7 @@ function cenario(zona, x, y, s, v, o) {
   if (s < 2) return;
   if (zona === 'jardim') { if (v === 3) arbustoFlor(x, y, s); else arvore(x, y, s, v); }
   else if (zona === 'praia') { if (v < 2) guardaSol(x, y, s, v); else if (v === 2) palmeira(x, y, s, o); else castelinho(x, y, s); }
+  else if (zona === 'cidadeN') { if (v === 0) pinheiroLuzes(x, y, s * 1.1); else if (v === 1) casinhaNatal(x, y, s * 2.7, o); else if (v === 6) posteNatal(x, y, s * 1.2); else if (v === 8) bonecoGato(x, y, s * 1.0); else casaCidade(x, y, s * 2.7, v); }
   else if (zona === 'polo' || zona === 'renas' || zona === 'guia') { if (v === 0) pinheiroLuzes(x, y, s); else if (v === 1) casinhaNatal(x, y, s, o); else if (v === 2) bonecoGato(x, y, s); else bengalaGrande(x, y, s); }
   else if (zona === 'neve') { if (v === 3) bonecoGato(x, y, s); else if (v === 2) igluNeve(x, y, s); else pinheiro(x, y, s); }
   else if (zona === 'outono') { if (v < 2) arvore(x, y, s, v + (o > 0 ? 2 : 0), true); else if (v === 2) cogumeloGigante(x, y, s); else aboboras(x, y, s); }
@@ -4778,7 +4910,7 @@ function detalheChao(zona, x, y, s, v) {
   } else if (zona === 'outono') {
     const cores = ['#e8742f', '#d9442f', '#f2b33d'];
     for (let q = 0; q < 3; q++) { ctx.fillStyle = cores[(q + v) % 3]; ctx.beginPath(); ctx.ellipse(x + (q - 1) * s * 0.06, y - (q % 2) * s * 0.012, s * 0.03, s * 0.014, (q + v) * 0.9, 0, 7); ctx.fill(); }
-  } else if (zona === 'neve' || zona === 'polo' || zona === 'renas' || zona === 'guia') {
+  } else if (zona === 'neve' || zona === 'polo' || zona === 'renas' || zona === 'guia' || zona === 'cidadeN') {
     if (zona !== 'neve' && v === 2 && s > 6) { ctx.fillStyle = ['#ff7a5c', '#5fd0b8', '#ffd84a'][Math.floor(x) % 3]; ctx.fillRect(x - s * 0.03, y - s * 0.05, s * 0.06, s * 0.05); ctx.fillStyle = '#fff'; ctx.fillRect(x - s * 0.006, y - s * 0.05, s * 0.012, s * 0.05); }
     ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(x, y, s * 0.1, s * 0.035, 0, Math.PI, 0); ctx.fill();
     if (v === 3) { ctx.fillStyle = '#bfe8ff'; ctx.beginPath(); ctx.moveTo(x, y - s * 0.1); ctx.lineTo(x + s * 0.025, y - s * 0.03); ctx.lineTo(x - s * 0.025, y - s * 0.03); ctx.fill(); }
@@ -5281,6 +5413,8 @@ function fundo(base) {
     ctx.fillStyle = '#eaf2f9';
     for (let k = -1; k < 4; k++) { ctx.beginPath(); ctx.ellipse(desl * 1.6 + k * W * 0.45 + W * 0.1, HOR + W * 0.03, W * 0.3, W * 0.08, 0, 0, 7); ctx.fill(); }
     for (let q = 0; q < 12; q++) { const x = (((q * 0.11 * W * 1.4 + desl * 1.6) % (W * 1.4)) + W * 1.4) % (W * 1.4) - W * 0.2, hh = W * (0.035 + (q % 3) * 0.012); ctx.fillStyle = '#4f8a6e'; ctx.beginPath(); ctx.moveTo(x - hh * 0.35, HOR); ctx.lineTo(x, HOR - hh); ctx.lineTo(x + hh * 0.35, HOR); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(x - hh * 0.14, HOR - hh * 0.6); ctx.lineTo(x, HOR - hh); ctx.lineTo(x + hh * 0.14, HOR - hh * 0.6); ctx.fill(); }
+  } else if (zf === 'cidadeN') {
+    fundoCidadeN(desl);
   } else if (zf === 'polo' || zf === 'renas' || zf === 'guia') {
     fundoPolo(zf, desl);
   } else if (zf === 'savana') {
