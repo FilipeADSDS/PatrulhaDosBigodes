@@ -1408,7 +1408,7 @@ const Z = {
   fabrica: { tunnel: true, name: 'Túnel da Fábrica', wall: ['#b8323a', '#a62a32'], floor: ['#7a1f28', '#6e1a23'], road: ['#3f5a3a', '#385234'], rumble: ['#ffd84a', '#2f8f4f'], lane: '#ffd84a', light: '#fff1c9', marks: 'centro' }
 };
 
-const VERSAO = '3.5.2';
+const VERSAO = '3.5.3';
 const EDICAO = 'android'; /* o site do iPhone (GitHub Pages) troca para 'ios' na hora de publicar */
 const IOS = EDICAO === 'ios';
 const VERSAO_TXT = VERSAO + (IOS ? ' iOS' : '');
@@ -6425,6 +6425,8 @@ function figuraVar(k, tam) {
 }
 const DICAS_SECRETOS = {
   amor: 'Quem espalha carinho por aí pode conquistar um coração.',
+  anjo: 'Algumas noites passam sem nenhum tropeço, e só então ele desce da estrela.',
+  boneco: 'Dizem que ele aparece quando o Ateliê fica cheio de amigos.',
   sortudo: 'Quem anda cercado de tilintar sempre encontra mais sorte.',
   floral: 'Dizem que esse gato nasce onde há jardins bem cuidados.',
   aurora: 'Existe uma luz escondida num céu muito frio.',
@@ -6443,7 +6445,7 @@ function cartaoAlbum(t) {
   d.appendChild(cria('b', '', qt ? t.raca : '???'));
   d.appendChild(cria('span', 'tag r-' + t.rc, t.raridade));
   d.appendChild(cria('span', 'qt', t.pts + (t.pts === 1 ? ' pt' : ' pts') + ' · ' + (qt ? 'pegou ' + qt + '×' : 'falta')));
-  if (!qt && SECRETOS.indexOf(t) >= 0) {
+  if (!qt && (SECRETOS.indexOf(t) >= 0 || DICAS_SECRETOS[t.id])) {
     d.classList.add('comDica'); const lamp = cria('button', 'lampDica'); lamp.type = 'button'; lamp.setAttribute('aria-label', 'Ver dica'); lamp.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="#ffd84a" stroke="#2a2230" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>'); d.appendChild(lamp);
     lamp.addEventListener('click', e => { e.stopPropagation(); janelaAviso({ ico: 'estrela', titulo: 'Gato secreto', texto: DICAS_SECRETOS[t.id] || 'Esse segredo ainda é um mistério.', okTxt: 'Entendi' }); });
   }
@@ -8634,6 +8636,7 @@ function desenhaMorador(c, k, X, Y, m) {
     wx = sa.x0 + (sa.x1 - sa.x0) * e; wy = sa.y0 + (sa.y1 - sa.y0) * e - Math.sin(Math.PI * e) * 0.1;
     tam = sa.ta + (sa.tb - sa.ta) * e; esticar = 1 + Math.sin(Math.PI * e) * 0.12;
   }
+  { const meia = tam * 0.7 * (m.g.filhote ? 0.62 : m.g.alto ? 1.05 : 1); wx = Math.max(meia, Math.min(MUNDO - meia, wx)); }
   const px = X(wx), py = Y(wy), s = tam * k;
   const fs = m.g.filhote ? 0.62 : m.g.alto ? 1.05 : 1;
   m.hx = wx; m.hy = wy; m.ht = tam * fs;
