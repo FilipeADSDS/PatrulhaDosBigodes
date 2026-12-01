@@ -1408,7 +1408,7 @@ const Z = {
   fabrica: { tunnel: true, name: 'Túnel da Fábrica', wall: ['#b8323a', '#a62a32'], floor: ['#7a1f28', '#6e1a23'], road: ['#3f5a3a', '#385234'], rumble: ['#ffd84a', '#2f8f4f'], lane: '#ffd84a', light: '#fff1c9', marks: 'centro' }
 };
 
-const VERSAO = '3.5.3';
+const VERSAO = '3.5.4';
 const EDICAO = 'android'; /* o site do iPhone (GitHub Pages) troca para 'ios' na hora de publicar */
 const IOS = EDICAO === 'ios';
 const VERSAO_TXT = VERSAO + (IOS ? ' iOS' : '');
@@ -1588,7 +1588,7 @@ for (const a of save.abrigo.concat(save.casa || [], save.sant)) if (a && !a.id) 
 save.pedidos = (save.pedidos || []).filter(pd => pd && pd.cat);
 function salvar() { gravar('pegagatos.save', JSON.stringify(save)); gravar('pegagatos.regs', JSON.stringify({ v: save.regV, r: save.regioes })); }
 const ADM_PADRAO = { pedMax: 6, pedGatos: 4, bonusPacote: 10, espComumMin: 5, espComumMax: 9, espIncMin: 15, espIncMax: 28, espRaroMin: 35, espRaroMax: 60, valComum: 6, valIncomum: 15, valRaro: 40,
-  carroBase: 10, carroNivel: 5, durSache: 5, durEscova: 6, durGuizo: 8, durEspecial: 15, carinhoSecreto: 50, sortudoGuizos: 15, cristalEpicos: 80, auroraMeta: 280, parcMoedas: 250, parcHoras: 0.5, parcPatr: 2, parcGuarda: 12, freqItens: 1, chanceRaros: 1, maxItens: 9, abrigoBase: 30, abrigoNivel: 10, casaMax: 20, casaNivel: 5,
+  carroBase: 10, carroNivel: 5, durSache: 5, durEscova: 6, durGuizo: 8, durEspecial: 15, carinhoSecreto: 50, sortudoGuizos: 15, cristalEpicos: 80, auroraMeta: 280, parcMoedas: 250, parcHoras: 0.1, parcPatr: 3, parcGuarda: 12, freqItens: 1, chanceRaros: 1, maxItens: 9, abrigoBase: 30, abrigoNivel: 10, casaMax: 20, casaNivel: 5,
   santBase: 10, santNivel: 5, santTeto: 40, nomeEpico: 500, nomeLend: 1500, nomeMit: 4000, bercoFracao: 0.5, tocaFracao: 0.5, chanceFilhote: 0.15, chanceCaixa: 0.009, ingEpico: 6, ingLend: 18, ingMit: 45, ingHoras: 12, natEpico: 30, natLend: 90, natMit: 250 };
 let ADM = { v: {}, precos: {}, corpos: {}, pelos: {}, chances: {} };
 try { const a = JSON.parse(ler('pegagatos.admin') || 'null'); if (a && typeof a === 'object') { if (a.v && typeof a.v === 'object') ADM.v = a.v; if (a.precos && typeof a.precos === 'object') ADM.precos = a.precos; if (a.corpos && typeof a.corpos === 'object') ADM.corpos = a.corpos; if (a.pelos && typeof a.pelos === 'object') ADM.pelos = a.pelos; if (a.chances && typeof a.chances === 'object') ADM.chances = a.chances; } } catch (e) {}
@@ -9834,6 +9834,7 @@ function tourRegras() {
 /* ===== Pedidos dos parceiros: outros santuários pedem felinos épicos ===== */
 const PARCEIROS = ['Santuário da Serra', 'Reserva do Pantanal', 'Refúgio da Mata Atlântica', 'Parque das Araucárias', 'Santuário do Cerrado', 'Reserva da Caatinga', 'Refúgio do Pampa', 'Estação da Amazônia'];
 if (!save.parc || typeof save.parc !== 'object') save.parc = { lista: [], ult: Date.now(), patr: 0, feitos: 0, novos: 0 };
+if (save.parc.lista && save.parc.lista.length && !save.parc.ini) save.parc.ini = 1;
 if (!Array.isArray(save.parc.lista)) save.parc.lista = [];
 const PARC_MAX = 6, PARC_MIN = 3;
 function novoPedidoParc() {
@@ -9857,9 +9858,10 @@ function atualizarParc(patrulha) {
   let novos = porTempo + (P.patr >= Math.max(1, A('parcPatr')) ? 1 : 0);
   if (P.patr >= Math.max(1, A('parcPatr'))) P.patr = 0;
   while (novos-- > 0 && P.lista.length < PARC_MAX) { const p = novoPedidoParc(); if (!p) break; P.lista.push(p); n++; }
-  /* sempre há alguns pedidos esperando, sem precisar de patrulha */
-  while (P.lista.length < PARC_MIN) { const p = novoPedidoParc(); if (!p) break; P.lista.push(p); n++; }
-  if (P.lista.length >= PARC_MAX) P.ult = Math.max(P.ult, Date.now() - passo * 0.999);
+  /* os primeiros pedidos chegam uma única vez, quando o santuário abre; depois só pelo tempo ou pelas patrulhas */
+  if (!P.ini) { P.ini = 1; while (P.lista.length < PARC_MIN) { const p = novoPedidoParc(); if (!p) break; P.lista.push(p); n++; } }
+  /* lista cheia: o relógio só começa a contar quando abrir uma vaga */
+  if (P.lista.length >= PARC_MAX) { P.ult = Date.now(); P.patr = 0; }
   if (n) { P.novos = (P.novos || 0) + n; salvar(); }
   return n;
 }
@@ -9892,7 +9894,7 @@ function montarParceiros() {
     const e = cria('button', 'mini', cands.length ? 'Entregar' : 'Não tenho'); e.type = 'button'; e.disabled = !cands.length;
     e.addEventListener('click', () => escolherEntrega(p));
     const r = cria('button', 'mini claro', 'Recusar'); r.type = 'button';
-    r.addEventListener('click', () => { P.lista = P.lista.filter(x => x !== p); atualizarParc(false); salvar(); montarParceiros(); atualizarSantBtns(true); });
+    r.addEventListener('click', () => { if (P.lista.length >= PARC_MAX) { P.ult = Date.now(); P.patr = 0; } P.lista = P.lista.filter(x => x !== p); atualizarParc(false); salvar(); montarParceiros(); atualizarSantBtns(true); });
     ac.appendChild(e); ac.appendChild(r); d.appendChild(ac);
     card.appendChild(d); l.appendChild(card);
   }
@@ -9935,6 +9937,7 @@ function entregarParc(p, c) {
   if (c.de === 'guardado') save.parcEspera = save.parcEspera.filter(r => r !== c.r);
   else if (c.de === 'santuário') { atualizarCaixa(); save.sant = save.sant.filter(r => r !== c.r); }
   else save.casa = save.casa.filter(r => r !== c.r);
+  if (save.parc.lista.length >= PARC_MAX) { save.parc.ult = Date.now(); save.parc.patr = 0; }
   save.parc.lista = save.parc.lista.filter(x => x !== p); save.parc.feitos = (save.parc.feitos || 0) + 1; atualizarParc(false);
   save.moedas += p.moedas; salvar(); somMoeda();
   if (!telaAbrigo.hidden) { criarMoradores(); montarListas(); }
@@ -11583,7 +11586,7 @@ function abrirRegioes() { /* monta a lista de regiões dentro de Preparar patrul
       if (idx === idxAurora() && (save.estrelas[idx] || 0) >= 3) {
         const au = cria('div', 'regAurora' + (save.secretos && save.secretos.aurora ? ' ok' : ''));
         au.innerHTML = '<span class="auEst">' + ICO.estrela + '</span><div><b>Estrela da Aurora</b><small>' + (save.secretos && save.secretos.aurora ? 'Conquistada! O céu se acendeu.' : 'Faça ' + Math.round(A('auroraMeta')) + ' pts e algo especial acontece no céu…') + '</small></div>';
-        det.appendChild(au);
+        card.appendChild(au);
       } }
     const todos = r.tiposGatos.concat(r.tiposE, r.tiposL, r.tiposM).sort((a, b) => ORDEM_RAR[a.rc] - ORDEM_RAR[b.rc]);
     const ch = chancesRacas(r);
