@@ -1419,7 +1419,7 @@ const Z = {
   fabrica: { tunnel: true, name: 'Túnel da Fábrica', wall: ['#b8323a', '#a62a32'], floor: ['#7a1f28', '#6e1a23'], road: ['#3f5a3a', '#385234'], rumble: ['#ffd84a', '#2f8f4f'], lane: '#ffd84a', light: '#fff1c9', marks: 'centro' }
 };
 
-const VERSAO = '3.5.5';
+const VERSAO = '3.5.6';
 const EDICAO = 'android'; /* o site do iPhone (GitHub Pages) troca para 'ios' na hora de publicar */
 const IOS = EDICAO === 'ios';
 const VERSAO_TXT = VERSAO + (IOS ? ' iOS' : '');
@@ -9553,8 +9553,14 @@ $('fichaCasa').addEventListener('click', () => {
     particula('texto', m.x, m.y - t * 0.8, { txt: m.reg.fi ? 'Foi para a toca!' : 'Foi para o santuário!', dur: 2 });
   } else if (modoSala === 'abrigo') {
     if (noCasa() >= casaMax()) return;
-    save.abrigo = save.abrigo.filter(a => a !== m.reg); save.casa.push(m.reg);
-    particula('texto', m.x, m.y - t * 0.8, { txt: 'Saiu do abrigo e foi para casa!', dur: 2.2 });
+    const levar = () => {
+      if (noCasa() >= casaMax()) return;
+      save.abrigo = save.abrigo.filter(a => a !== m.reg); save.casa.push(m.reg);
+      particula('texto', m.x, m.y - t * 0.8, { txt: 'Saiu do abrigo e foi para casa!', dur: 2.2 });
+      fimLevar();
+    };
+    if (!m.g.colecao && !m.g.secreto) { abrirNomeCasa(m, levar); return; }
+    levar(); return;
   } else if (m.reg.pilot) {
     save.casaPilotos = save.casaPilotos.filter(id => id !== m.reg.pilot);
   } else {
@@ -9562,8 +9568,11 @@ $('fichaCasa').addEventListener('click', () => {
     save.casa = save.casa.filter(a => a !== m.reg); save.abrigo.push(m.reg);
     particula('texto', m.x, m.y - t * 0.8, { txt: 'Voltou para o abrigo', dur: 2 });
   }
-  for (let q = 0; q < 5; q++) particula('coracao', m.x + rnd(-0.06, 0.06), m.y - t * 0.6, { dur: 1.3 });
-  salvar(); somMoeda(); soltaSpot(m); fecharFicha(); criarMoradores(); montarListas();
+  fimLevar();
+  function fimLevar() {
+    for (let q = 0; q < 5; q++) particula('coracao', m.x + rnd(-0.06, 0.06), m.y - t * 0.6, { dur: 1.3 });
+    salvar(); somMoeda(); soltaSpot(m); fecharFicha(); criarMoradores(); montarListas();
+  }
 });
 function fecharFicha() { sel = null; seguir = false; $('ficha').hidden = true; }
 $('fichaFechar').addEventListener('click', fecharFicha);
@@ -9756,7 +9765,7 @@ function montarListasCasa() {
   for (const reg of save.abrigo) {
     const g = gatoDe(reg), bt = cria('button', 'cg r-' + g.rc); bt.type = 'button';
     bt.appendChild(carinha(g, 112)); bt.appendChild(cria('b', '', g.nome)); bt.appendChild(cria('small', '', (cheia ? 'Casa cheia · ' : 'Trazer · ') + g.raca)); bt.disabled = cheia;
-    bt.addEventListener('click', () => { if (noCasa() >= casaMax()) return; save.abrigo = save.abrigo.filter(a => a !== reg); save.casa.push(reg); salvar(); somMoeda(); criarMoradores(); montarListas(); });
+    bt.addEventListener('click', () => { if (noCasa() >= casaMax()) return; abrirNomeCasa({ reg, g }, () => { if (noCasa() >= casaMax()) return; save.abrigo = save.abrigo.filter(a => a !== reg); save.casa.push(reg); salvar(); somMoeda(); criarMoradores(); montarListas(); }); });
     g2.appendChild(bt);
   }
   b2.appendChild(g2); corpo.appendChild(b2);
@@ -10243,7 +10252,28 @@ function abrirNome(tipo, primeira, depois) {
 }
 const abrirNomeAbrigo = primeira => abrirNome('abrigo', primeira);
 const precoNome = g => g.rc === 'mitico' ? A('nomeMit') : g.rc === 'lendario' ? A('nomeLend') : A('nomeEpico');
-let nomeFel = null;
+let nomeFel = null, nomeCasa = null;
+/* ao levar um gato de rua para casa, dá para mudar o nome dele (de graça) */
+function abrirNomeCasa(m, aoLevar) {
+  const t = $('telaNome'), campo = $('nomeCampo'), nome = m.g.nome || m.reg.n || '';
+  nomeTipo = 'casa'; nomeCasa = { reg: m.reg, g: m.g, fim: aoLevar }; nomeFel = null; nomeDepois = null;
+  $('nomeIcone').innerHTML = ICO.lapis;
+  $('nomeTitulo').textContent = 'Levar ' + nome + ' para casa';
+  $('nomeTexto').textContent = 'Quer dar um nome novo? É de graça. Se preferir, é só manter o nome atual.';
+  campo.maxLength = 16; campo.placeholder = nome; campo.value = nome;
+  $('nomeConta').textContent = nome.length + '/16';
+  $('nomeSalvar').textContent = 'Levar para casa'; $('nomeSalvar').disabled = false;
+  $('nomePadrao').textContent = 'Manter “' + nome + '”'; $('nomePadrao').hidden = false; $('nomeCancelar').hidden = false;
+  t.hidden = false;
+  setTimeout(() => { try { campo.focus(); campo.select(); } catch (e) {} }, 250);
+}
+function concluirNomeCasa(nome) {
+  const c = nomeCasa; if (!c) return;
+  const novo = (nome || '').replace(/\s+/g, ' ').trim().slice(0, 16);
+  if (novo && novo !== c.reg.n) { c.reg.n = novo; c.g.nome = novo; }
+  $('telaNome').hidden = true; nomeCasa = null; nomeTipo = 'abrigo'; $('nomeSalvar').textContent = 'Salvar nome';
+  c.fim();
+}
 function abrirNomeFelino(m) {
   const t = $('telaNome'), campo = $('nomeCampo'), pr = Math.round(precoNome(m.g)), rar = m.g.rc === 'mitico' ? 'mítico' : m.g.rc === 'lendario' ? 'lendário' : 'épico';
   nomeTipo = 'felino'; nomeFel = m; nomeDepois = null;
@@ -10269,6 +10299,7 @@ function renomearFelino(nome) {
   if (!telaAbrigo.hidden) { selecionar(m, false); montarListas(); particula('texto', m.x, m.y - (m.ht || 0.2) * 0.9, { txt: novo, dur: 2 }); for (let q = 0; q < 6; q++) particula('estrela', m.x + rnd(-0.06, 0.06), m.y - (m.ht || 0.2) * rnd(0.3, 0.8), { dur: 1 }); }
 }
 function definirNome(nome) {
+  if (nomeTipo === 'casa') { concluirNomeCasa(nome); return; }
   if (nomeTipo === 'felino') { renomearFelino(nome); return; }
   const C = NOMES_CFG[nomeTipo];
   save[C.campo] = (nome || '').replace(/\s+/g, ' ').trim().slice(0, C.max) || C.padrao;
@@ -10279,11 +10310,11 @@ function definirNome(nome) {
   if (!telaAbrigo.hidden && modoSala === C.modo) particula('texto', camX + vwSala / 2, 0.42, { txt: save[C.campo], dur: 1.8 });
   const f = nomeDepois; nomeDepois = null; if (f) setTimeout(f, 350);
 }
-$('nomeCampo').addEventListener('input', e => { $('nomeConta').textContent = e.target.value.length + '/' + (nomeTipo === 'felino' ? 16 : NOMES_CFG[nomeTipo].max); });
+$('nomeCampo').addEventListener('input', e => { $('nomeConta').textContent = e.target.value.length + '/' + (nomeTipo === 'felino' || nomeTipo === 'casa' ? 16 : NOMES_CFG[nomeTipo].max); });
 $('nomeCampo').addEventListener('keydown', e => { if (e.key === 'Enter') definirNome($('nomeCampo').value); });
 $('nomeSalvar').addEventListener('click', () => definirNome($('nomeCampo').value));
-$('nomePadrao').addEventListener('click', () => definirNome(NOMES_CFG[nomeTipo].padrao));
-$('nomeCancelar').addEventListener('click', () => { $('telaNome').hidden = true; nomeDepois = null; if (nomeTipo === 'felino') { nomeTipo = 'abrigo'; nomeFel = null; $('nomeSalvar').textContent = 'Salvar nome'; $('nomeSalvar').disabled = false; } });
+$('nomePadrao').addEventListener('click', () => { if (nomeTipo === 'casa') { concluirNomeCasa(''); return; } definirNome(NOMES_CFG[nomeTipo].padrao); });
+$('nomeCancelar').addEventListener('click', () => { $('telaNome').hidden = true; nomeDepois = null; if (nomeTipo === 'felino' || nomeTipo === 'casa') { nomeTipo = 'abrigo'; nomeFel = null; nomeCasa = null; $('nomeSalvar').textContent = 'Salvar nome'; $('nomeSalvar').disabled = false; } });
 
 /* ----- historinhas em tirinhas (abertura do abrigo e do santuário) ----- */
 function comCtx(c, f) { const salvo = ctx, rel = relogio; ctx = c; try { f(); } finally { ctx = salvo; relogio = rel; } }
