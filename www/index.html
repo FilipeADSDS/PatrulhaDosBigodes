@@ -374,6 +374,7 @@ button:focus-visible{outline:3px solid var(--manteiga);outline-offset:2px}
 .avCard.facil{border-color:#5fd0b8;background:#f0fffb}.avCard.facil .avNome{background:#2fb8a3}
 .avCard.medio{border-color:#b38ce0;background:#f7f1ff}.avCard.medio .avNome{background:#8d5fd0}
 .avCard.dificil{border-color:#ffd84a;background:#fffbe6;box-shadow:0 0 0 2px rgba(255,216,74,.35)}.avCard.dificil .avNome{background:#e0a91a}
+.avDoados{display:flex;align-items:center;gap:8px;margin-top:8px;padding:7px 10px;border-radius:13px;background:#fff;border:2px dashed #e3cc98}.avDoados svg{width:20px;height:20px;flex:0 0 auto}.avDoados span{flex:1;font-size:13px;font-weight:800;opacity:.8}.avDoados b{font-size:20px;font-weight:900;line-height:1}
 .avNota{margin:8px 2px 0;font-size:12.5px!important;font-weight:700;opacity:.7;line-height:1.35}
 .atelieTopo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0}
 .atelieInfo small{display:block;opacity:.8}
@@ -1419,7 +1420,7 @@ const Z = {
   fabrica: { tunnel: true, name: 'Túnel da Fábrica', wall: ['#b8323a', '#a62a32'], floor: ['#7a1f28', '#6e1a23'], road: ['#3f5a3a', '#385234'], rumble: ['#ffd84a', '#2f8f4f'], lane: '#ffd84a', light: '#fff1c9', marks: 'centro' }
 };
 
-const VERSAO = '3.5.6';
+const VERSAO = '3.5.7';
 const EDICAO = 'android'; /* o site do iPhone (GitHub Pages) troca para 'ios' na hora de publicar */
 const IOS = EDICAO === 'ios';
 const VERSAO_TXT = VERSAO + (IOS ? ' iOS' : '');
@@ -2737,15 +2738,30 @@ function sortearObjeto(g, nivel) {
 }
 let caixasPista = 0;
 function colocarObjetos(nivel) {
-  const rnd = Math.random; caixasPista = 0;
+  const rnd = Math.random; caixasPista = 0; let ultCasa = -1;
   const passo = Math.max(17, 27 - nivel * 2);
   let prox = 46 + Math.floor(rnd() * passo);
   for (const g of segs) {
     g.sp.length = 0;
     if (g.zone === 'cidadeN') {
-      const casas = [1, 2, 3, 4, 5, 7, 2, 3, 5, 4, 7], enf = [0, 6, 8, 0, 6, 0], lado = g.i % 2 ? 1 : -1, m = g.i % 4;
-      g.sp.push({ t: 'tree', o: lado * (2.55 + rnd() * 0.25), v: casas[Math.floor(rnd() * casas.length)] });
-      g.sp.push({ t: 'tree', o: -lado * (1.55 + rnd() * 0.2), v: enf[Math.floor(rnd() * enf.length)] });
+      /* cidade calma: uma casa a cada 3 trechos (lados alternados) e um enfeite pequeno no meio */
+      const lado = Math.floor(g.i / 3) % 2 ? 1 : -1, m = g.i % 3;
+      if (m === 0) {
+        const fam = [1, 2, 3, 4, 5, 7];
+        let v; do { v = fam[Math.floor(rnd() * fam.length)]; } while (v === ultCasa);
+        ultCasa = v; g.sp.push({ t: 'tree', o: lado * (2.6 + rnd() * 0.3), v: v + 10 * Math.floor(rnd() * 4) });
+      } else if (m === 1 && g.i % 2 === 0) {
+        const enf = [0, 6, 8, 0, 9, 19, 6];
+        g.sp.push({ t: 'tree', o: -lado * (1.6 + rnd() * 0.3), v: enf[Math.floor(rnd() * enf.length)] });
+      }
+    } else if (g.zone === 'polo' || g.zone === 'renas' || g.zone === 'guia') {
+      /* vilas: casas grandes de vários jeitos, bem espaçadas; do outro lado, enfeites */
+      const lado = Math.floor(g.i / 3) % 2 ? 1 : -1;
+      if (g.i % 3 === 0) {
+        let vr; do { vr = Math.floor(rnd() * 3); } while (vr === ultCasa);
+        ultCasa = vr; g.sp.push({ t: 'tree', o: lado * (2.6 + rnd() * 0.35), v: 1 + 10 * vr });
+        g.sp.push({ t: 'tree', o: -lado * (1.8 + rnd() * 0.5), v: [0, 2, 3, 0, 4, 5][Math.floor(rnd() * 6)] });
+      }
     } else if (!Z[g.zone].tunnel && g.i % 6 === 0) {
       const nv = g.zone === 'cidade' ? 8 : g.zone === 'feira' ? 6 : 4;
       g.sp.push({ t: 'tree', o: -(1.7 + rnd() * 0.9), v: Math.floor(rnd() * nv) });
@@ -3697,7 +3713,9 @@ function abaNatAtelie(area, N) {
       const c = cria('div', 'avCard ' + cl); c.appendChild(cria('span', 'avNome', nome));
       const n = cria('div', 'avValor'); n.innerHTML = ICO.moedaN + '<b>' + v + '</b>'; c.appendChild(n); g.appendChild(c);
     }
-    cx.appendChild(g); cx.appendChild(cria('p', 'avNota', 'Doe gatos para ganhar moedas natalinas. Gatos natalinos também podem ir de graça para o seu jogo.')); area.appendChild(cx); }
+    cx.appendChild(g);
+    { const dc = cria('div', 'avDoados'); dc.innerHTML = (ICO.coracao || ICO.casa || '') + '<span>Gatos doados no evento</span><b>' + (N.c.doados || 0).toLocaleString('pt-BR') + '</b>'; cx.appendChild(dc); }
+    cx.appendChild(cria('p', 'avNota', 'Doe gatos para ganhar moedas natalinas. Gatos natalinos também podem ir de graça para o seu jogo.')); area.appendChild(cx); }
   if (!cheio) area.appendChild(cria('p', 'nota', 'O Ateliê está vazio. Vá patrulhar para resgatar gatos!'));
   const ord = N.atelie.slice().sort((a, b) => (b.nat ? 1 : 0) - (a.nat ? 1 : 0));
   const grade = cria('div', 'atelieGrade');
@@ -3804,9 +3822,10 @@ const CASAS_CIDADE = {
   5: { w: 0.44, h: 0.38, cor: '#b38ce0', and: 2, telhado: 'plano', porta: '#ffd84a', toldo: ['#5fd0b8', '#ffffff'], estrela: true },
   7: { w: 0.38, h: 0.32, cor: '#f0c75a', and: 2, telhado: 'duas', porta: '#7a3a2a', chamine: true }
 };
-function casaCidade(x, y, s, v) {
+const VAR_CASAS = [null, ['#7fb7a4', '#e8a08a'], ['#e4a6c0', '#8fb0e0'], ['#a8c96a', '#d8b06a']];
+function casaCidade(x, y, s, v, vr) {
   if (s < 3) return;
-  const d = CASAS_CIDADE[v] || CASAS_CIDADE[2], w = s * d.w, h = s * d.h, lw = Math.max(1, s * 0.006), x0 = x - w / 2;
+  const d0 = CASAS_CIDADE[v] || CASAS_CIDADE[2], vc = VAR_CASAS[vr || 0], d = vc ? Object.assign({}, d0, { cor: vc[v % 2] }) : d0, w = s * d.w, h = s * d.h, lw = Math.max(1, s * 0.006), x0 = x - w / 2;
   ctx.strokeStyle = '#2a2230'; ctx.lineWidth = lw; ctx.lineJoin = 'round';
   /* neve no chão e sombra */
   ctx.fillStyle = 'rgba(40,50,90,.18)'; ctx.beginPath(); ctx.ellipse(x, y, w * 0.62, w * 0.07, 0, 0, 7); ctx.fill();
@@ -3837,7 +3856,7 @@ function casaCidade(x, y, s, v) {
     if (a === 0 && c === Math.floor(cols / 2)) continue;
     const wx = x0 + w * ((c + 0.5) / cols) - ww / 2, wy = y - h + h * 0.08 + a * (h * 0.78 / linhas);
     const acesa = Math.sin(relogio * 0.7 + a * 3 + c * 5 + x * 0.003) > -0.6;
-    if (acesa) { const g = ctx.createRadialGradient(wx + ww / 2, wy + hh / 2, 0, wx + ww / 2, wy + hh / 2, ww); g.addColorStop(0, 'rgba(255,226,122,.5)'); g.addColorStop(1, 'rgba(255,226,122,0)'); ctx.fillStyle = g; ctx.fillRect(wx - ww * 0.5, wy - hh * 0.5, ww * 2, hh * 2); }
+    if (acesa) { ctx.fillStyle = 'rgba(255,226,122,.22)'; ctx.fillRect(wx - ww * 0.3, wy - hh * 0.3, ww * 1.6, hh * 1.6); }
     ctx.fillStyle = acesa ? '#ffe27a' : '#5a5a7a'; ctx.fillRect(wx, wy, ww, hh); ctx.strokeRect(wx, wy, ww, hh);
     ctx.beginPath(); ctx.moveTo(wx + ww / 2, wy); ctx.lineTo(wx + ww / 2, wy + hh); ctx.moveTo(wx, wy + hh / 2); ctx.lineTo(wx + ww, wy + hh / 2); ctx.stroke();
     ctx.fillStyle = '#ffffff'; ctx.fillRect(wx - ww * 0.08, wy + hh, ww * 1.16, hh * 0.14);
@@ -3902,14 +3921,68 @@ function pinheiroLuzes(x, y, s) {
   for (let q = 0; q < 7; q++) { ctx.globalAlpha = Math.sin(relogio * 4 + q * 1.7 + x * 0.01) > -0.3 ? 1 : 0.35; ctx.fillStyle = cores[q % 4]; ctx.beginPath(); ctx.arc(x + Math.sin(q * 2.3) * s * 0.07 * (1 - q / 9), y - s * (0.12 + q * 0.055), s * 0.014, 0, 7); ctx.fill(); }
   ctx.globalAlpha = 1; ctx.fillStyle = '#ffd84a'; caminhoEstrela(ctx, x, y - s * 0.55, s * 0.035, s * 0.015); ctx.fill();
 }
-function casinhaNatal(x, y, s, o) {
+const CASINHAS_NAT = [
+  { par: '#c0573a', tel: '#ffffff', porta: '#6b3a1d', jan: '#ffd84a', fx: '#5fd0b8' },
+  { par: '#5b8fd0', tel: '#ffffff', porta: '#3a4a8a', jan: '#ffe9a0', fx: '#ff8fb3' },
+  { par: '#9a6a3c', tel: '#f4f8fd', porta: '#4a2a14', jan: '#ffd84a', fx: '#ffd84a', toras: true }
+];
+function casinhaNatal(x, y, s, o, vr) {
   if (s < 3) return;
-  const w = s * 0.42, h = s * 0.3, lw = Math.max(1, s * 0.01), x0 = x - w / 2;
-  ctx.strokeStyle = '#2a2230'; ctx.lineWidth = lw;
-  ctx.fillStyle = o > 0 ? '#c0573a' : '#8a5a3a'; ctx.fillRect(x0, y - h, w, h); ctx.strokeRect(x0, y - h, w, h);
-  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(x0 - w * 0.12, y - h); ctx.lineTo(x, y - h - w * 0.5); ctx.lineTo(x0 + w * 1.12, y - h); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#ffd84a'; ctx.fillRect(x0 + w * 0.12, y - h * 0.72, w * 0.22, h * 0.3); ctx.fillStyle = '#6b3a1d'; ctx.fillRect(x0 + w * 0.58, y - h * 0.62, w * 0.24, h * 0.62);
-  if (s > 10) { ctx.strokeStyle = '#2f8f4f'; ctx.lineWidth = Math.max(1, s * 0.012); ctx.beginPath(); ctx.arc(x0 + w * 0.7, y - h * 0.8, w * 0.06, 0, 7); ctx.stroke(); for (let q = 0; q <= 6; q++) { ctx.fillStyle = ['#ff6f6f', '#ffd84a', '#5fd0b8'][q % 3]; ctx.globalAlpha = Math.sin(relogio * 4 + q) > 0 ? 1 : 0.4; ctx.beginPath(); ctx.arc(x0 + q * w / 6, y - h + Math.sin(q / 6 * Math.PI) * s * 0.015, s * 0.009, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
+  const d = CASINHAS_NAT[vr || 0] || CASINHAS_NAT[0], w = s * 0.46, h = s * 0.3, lw = Math.max(1, s * 0.009), x0 = x - w / 2;
+  ctx.strokeStyle = '#2a2230'; ctx.lineWidth = lw; ctx.lineJoin = 'round';
+  ctx.fillStyle = 'rgba(40,50,90,.18)'; ctx.beginPath(); ctx.ellipse(x, y, w * 0.66, w * 0.07, 0, 0, 7); ctx.fill();
+  /* chaminé com fumaça */
+  const cx = x0 + w * 0.7, cy = y - h - w * 0.36;
+  ctx.fillStyle = '#8a3a34'; ctx.fillRect(cx, cy, w * 0.13, w * 0.3); ctx.strokeRect(cx, cy, w * 0.13, w * 0.3);
+  ctx.fillStyle = '#fff'; ctx.fillRect(cx - w * 0.012, cy - w * 0.02, w * 0.16, w * 0.03);
+  if (s > 8) { ctx.fillStyle = 'rgba(255,255,255,.55)'; for (let q = 0; q < 3; q++) { const e = (relogio * 0.35 + q / 3) % 1; ctx.beginPath(); ctx.arc(cx + w * 0.065 + e * w * 0.1, cy - w * 0.05 - e * w * 0.32, w * (0.03 + e * 0.05), 0, 7); ctx.fill(); } }
+  ctx.fillStyle = d.par; ctx.fillRect(x0, y - h, w, h); ctx.strokeRect(x0, y - h, w, h);
+  if (d.toras) { ctx.strokeStyle = 'rgba(42,34,48,.35)'; ctx.lineWidth = Math.max(1, s * 0.005); for (let q = 1; q < 6; q++) { ctx.beginPath(); ctx.moveTo(x0, y - q * h / 6); ctx.lineTo(x0 + w, y - q * h / 6); ctx.stroke(); } ctx.strokeStyle = '#2a2230'; ctx.lineWidth = lw; }
+  /* telhado com neve grossa */
+  ctx.fillStyle = d.tel; ctx.beginPath(); ctx.moveTo(x0 - w * 0.14, y - h); ctx.lineTo(x, y - h - w * 0.52); ctx.lineTo(x0 + w * 1.14, y - h); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#c6d6ea'; ctx.beginPath(); ctx.moveTo(x0 - w * 0.14, y - h); ctx.lineTo(x0 + w * 1.14, y - h); ctx.lineTo(x0 + w * 1.05, y - h - w * 0.045); ctx.lineTo(x0 - w * 0.05, y - h - w * 0.045); ctx.closePath(); ctx.fill();
+  /* janela com brilho e cortininha */
+  const jx = x0 + w * 0.1, jy = y - h * 0.74, jw = w * 0.26, jh = h * 0.36;
+  ctx.fillStyle = 'rgba(255,226,122,.35)'; ctx.fillRect(jx - jw * 0.25, jy - jh * 0.25, jw * 1.5, jh * 1.5);
+  ctx.fillStyle = d.jan; ctx.fillRect(jx, jy, jw, jh); ctx.strokeRect(jx, jy, jw, jh);
+  ctx.beginPath(); ctx.moveTo(jx + jw / 2, jy); ctx.lineTo(jx + jw / 2, jy + jh); ctx.moveTo(jx, jy + jh / 2); ctx.lineTo(jx + jw, jy + jh / 2); ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.fillRect(jx - jw * 0.08, jy + jh, jw * 1.16, jh * 0.16);
+  /* porta */
+  ctx.fillStyle = d.porta; ctx.fillRect(x0 + w * 0.58, y - h * 0.66, w * 0.26, h * 0.66); ctx.strokeRect(x0 + w * 0.58, y - h * 0.66, w * 0.26, h * 0.66);
+  ctx.fillStyle = '#ffd84a'; ctx.beginPath(); ctx.arc(x0 + w * 0.78, y - h * 0.32, s * 0.008, 0, 7); ctx.fill();
+  if (s > 10) {
+    ctx.strokeStyle = '#2f8f4f'; ctx.lineWidth = Math.max(1, s * 0.012); ctx.beginPath(); ctx.arc(x0 + w * 0.71, y - h * 0.5, w * 0.06, 0, 7); ctx.stroke();
+    ctx.fillStyle = '#e0334a'; ctx.beginPath(); ctx.arc(x0 + w * 0.71, y - h * 0.5 - w * 0.06, s * 0.009, 0, 7); ctx.fill();
+    /* cerquinha */
+    ctx.strokeStyle = '#2a2230'; ctx.lineWidth = lw; ctx.fillStyle = '#ffffff';
+    for (let q = 0; q < 8; q++) { const px = x0 - w * 0.1 + q * w * 0.16; ctx.fillRect(px, y - s * 0.07, w * 0.06, s * 0.07); ctx.strokeRect(px, y - s * 0.07, w * 0.06, s * 0.07); }
+    /* luzinhas no beiral */
+    for (let q = 0; q <= 8; q++) { ctx.fillStyle = ['#ff6f6f', '#ffd84a', d.fx, '#ff8fb3'][q % 4]; ctx.globalAlpha = Math.sin(relogio * 4 + q) > 0 ? 1 : 0.4; ctx.beginPath(); ctx.arc(x0 + q * w / 8, y - h + Math.sin(q / 8 * Math.PI) * s * 0.014 + s * 0.012, s * 0.009, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(x, y, w * 0.6, w * 0.045, 0, Math.PI, 0); ctx.fill();
+}
+/* presente gigante e trenó parado: enfeites calmos da cidade */
+function presenteGigante(x, y, s) {
+  if (s < 3) return;
+  const w = s * 0.24, lw = Math.max(1, s * 0.008);
+  ctx.strokeStyle = '#2a2230'; ctx.lineWidth = lw; ctx.lineJoin = 'round';
+  ctx.fillStyle = 'rgba(40,50,90,.18)'; ctx.beginPath(); ctx.ellipse(x, y, w * 0.8, w * 0.12, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#e0334a'; ctx.fillRect(x - w / 2, y - w, w, w); ctx.strokeRect(x - w / 2, y - w, w, w);
+  ctx.fillStyle = '#ff6f6f'; ctx.fillRect(x - w * 0.56, y - w * 1.2, w * 1.12, w * 0.22); ctx.strokeRect(x - w * 0.56, y - w * 1.2, w * 1.12, w * 0.22);
+  ctx.fillStyle = '#ffd84a'; ctx.fillRect(x - w * 0.09, y - w * 1.2, w * 0.18, w * 1.2); ctx.strokeRect(x - w * 0.09, y - w * 1.2, w * 0.18, w * 1.2);
+  ctx.beginPath(); ctx.ellipse(x - w * 0.2, y - w * 1.32, w * 0.2, w * 0.12, -0.5, 0, 7); ctx.ellipse(x + w * 0.2, y - w * 1.32, w * 0.2, w * 0.12, 0.5, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(x, y, w * 0.55, w * 0.07, 0, Math.PI, 0); ctx.fill();
+}
+function trenoNatal(x, y, s) {
+  if (s < 3) return;
+  const w = s * 0.36, h = s * 0.14, lw = Math.max(1, s * 0.008);
+  ctx.strokeStyle = '#2a2230'; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.fillStyle = 'rgba(40,50,90,.18)'; ctx.beginPath(); ctx.ellipse(x, y, w * 0.7, w * 0.08, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#c8233c'; ctx.beginPath(); ctx.moveTo(x - w / 2, y - h * 1.5); ctx.lineTo(x + w / 2, y - h * 1.5); ctx.quadraticCurveTo(x + w * 0.45, y - h * 0.3, x + w * 0.25, y - h * 0.3); ctx.lineTo(x - w * 0.3, y - h * 0.3); ctx.quadraticCurveTo(x - w * 0.5, y - h * 0.4, x - w / 2, y - h * 1.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#d9b34a'; ctx.lineWidth = lw * 1.8; ctx.beginPath(); ctx.moveTo(x - w * 0.55, y - h * 0.15); ctx.lineTo(x + w * 0.5, y - h * 0.15); ctx.quadraticCurveTo(x + w * 0.68, y - h * 0.2, x + w * 0.64, y - h * 0.65); ctx.stroke();
+  ctx.fillStyle = '#ff7a5c'; ctx.fillRect(x - w * 0.3, y - h * 2.1, w * 0.2, h * 0.6); ctx.fillStyle = '#5fb0f0'; ctx.fillRect(x - w * 0.02, y - h * 2.3, w * 0.22, h * 0.8); ctx.fillStyle = '#ffd84a'; ctx.fillRect(x + w * 0.22, y - h * 2.0, w * 0.18, h * 0.5);
+  ctx.strokeStyle = '#2a2230'; ctx.lineWidth = lw; ctx.strokeRect(x - w * 0.3, y - h * 2.1, w * 0.2, h * 0.6); ctx.strokeRect(x - w * 0.02, y - h * 2.3, w * 0.22, h * 0.8); ctx.strokeRect(x + w * 0.22, y - h * 2.0, w * 0.18, h * 0.5);
 }
 function bengalaGrande(x, y, s) {
   if (s < 3) return;
@@ -4977,8 +5050,8 @@ function cenario(zona, x, y, s, v, o) {
   if (s < 2) return;
   if (zona === 'jardim') { if (v === 3) arbustoFlor(x, y, s); else arvore(x, y, s, v); }
   else if (zona === 'praia') { if (v < 2) guardaSol(x, y, s, v); else if (v === 2) palmeira(x, y, s, o); else castelinho(x, y, s); }
-  else if (zona === 'cidadeN') { if (v === 0) pinheiroLuzes(x, y, s * 1.1); else if (v === 1) casinhaNatal(x, y, s * 2.7, o); else if (v === 6) posteNatal(x, y, s * 1.2); else if (v === 8) bonecoGato(x, y, s * 1.0); else casaCidade(x, y, s * 2.7, v); }
-  else if (zona === 'polo' || zona === 'renas' || zona === 'guia') { if (v === 0) pinheiroLuzes(x, y, s); else if (v === 1) casinhaNatal(x, y, s, o); else if (v === 2) bonecoGato(x, y, s); else bengalaGrande(x, y, s); }
+  else if (zona === 'cidadeN') { const b = v % 10, vr = Math.floor(v / 10); if (b === 0) pinheiroLuzes(x, y, s * 1.1); else if (b === 1) casinhaNatal(x, y, s * 2.2, o, vr % 3); else if (b === 6) posteNatal(x, y, s * 1.2); else if (b === 8) bonecoGato(x, y, s * 1.0); else if (b === 9 && vr === 0) presenteGigante(x, y, s * 1.5); else if (b === 9) trenoNatal(x, y, s * 1.6); else casaCidade(x, y, s * 2.4, b, vr); }
+  else if (zona === 'polo' || zona === 'renas' || zona === 'guia') { const b = v % 10, vr = Math.floor(v / 10); if (b === 0) pinheiroLuzes(x, y, s * 1.2); else if (b === 1) casinhaNatal(x, y, s * 2.3, o, vr); else if (b === 2) bonecoGato(x, y, s * 1.1); else if (b === 3) bengalaGrande(x, y, s); else if (b === 4) presenteGigante(x, y, s * 1.6); else trenoNatal(x, y, s * 1.7); }
   else if (zona === 'neve') { if (v === 3) bonecoGato(x, y, s); else if (v === 2) igluNeve(x, y, s); else pinheiro(x, y, s); }
   else if (zona === 'outono') { if (v < 2) arvore(x, y, s, v + (o > 0 ? 2 : 0), true); else if (v === 2) cogumeloGigante(x, y, s); else aboboras(x, y, s); }
   else if (zona === 'savana') { if (v < 2) acaciaSavana(x, y, s, v); else if (v === 2) baoba(x, y, s); else rochaCapim(x, y, s); }
