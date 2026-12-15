@@ -1420,7 +1420,7 @@ const Z = {
   fabrica: { tunnel: true, name: 'Túnel da Fábrica', wall: ['#b8323a', '#a62a32'], floor: ['#7a1f28', '#6e1a23'], road: ['#3f5a3a', '#385234'], rumble: ['#ffd84a', '#2f8f4f'], lane: '#ffd84a', light: '#fff1c9', marks: 'centro' }
 };
 
-const VERSAO = '3.5.7';
+const VERSAO = '3.5.8';
 const EDICAO = 'android'; /* o site do iPhone (GitHub Pages) troca para 'ios' na hora de publicar */
 const IOS = EDICAO === 'ios';
 const VERSAO_TXT = VERSAO + (IOS ? ' iOS' : '');
@@ -3414,7 +3414,7 @@ function faseNatal() {
 }
 function progMissao(m) {
   const N = save.natal, c = N.c;
-  if (m.k === 's2') return (N.col.papainoel && N.col.anjo && (c.doados || 0) >= 120) ? 1 : 0;
+  if (m.k === 's2') return ((N.col.papainoel || N.lib.papainoel) && (N.col.anjo || N.lib.anjo) && (c.doados || 0) >= 120) ? 1 : 0;
   return c[m.k] || 0;
 }
 function gatoNatal(id) {
@@ -3485,7 +3485,6 @@ function checarMissoesNatal() {
     const lista = fi < NATAL_FASES.length ? NATAL_FASES[fi].miss : NATAL_SECRETAS;
     for (const m of lista) {
       if (N.feitas[m.id]) continue;
-      if (fi >= NATAL_FASES.length && m.id === 's2' && !N.feitas.s1) continue;
       if (progMissao(m) >= m.meta) { N.feitas[m.id] = 1; const ganhos = []; aplicarPremioNatal(m.premio, ganhos); feitas.push({ m, ganhos }); mudou = true; }
     }
     const antes = N.reg; N.reg = Math.max(N.reg, Math.min(NREG.length - 1, faseNatal()));
