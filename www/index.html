@@ -293,6 +293,11 @@ button:focus-visible{outline:3px solid var(--manteiga);outline-offset:2px}
 .felTopo b span{font-size:inherit;opacity:1;font-weight:inherit}
 .felCard{padding:18px 16px 16px;gap:12px;background:linear-gradient(180deg,#fff4e3 0,var(--creme) 60%)}
 .felCard h2{font-size:24px}
+.felCard.felNovo{background:linear-gradient(180deg,#fff3c4 0,#ffe7a0 55%,var(--creme) 100%);box-shadow:0 0 0 3px #f2b33d,0 0 24px rgba(242,179,61,.55)}
+.felCard.felNovo h2{color:#a86a00}
+.felSelo{align-self:center;display:inline-flex;align-items:center;gap:6px;background:#f2b33d;color:#4a2f00;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:900;letter-spacing:.3px}
+.felSelo svg{width:20px;height:20px;flex:0 0 auto}
+.felAviso{margin:0;padding:8px 10px;border-radius:12px;background:#fff;border:2px dashed #e0a53a;font-size:13px;font-weight:800;color:#7a4a00}
 .felTopo{box-shadow:0 0 0 2px var(--linha),0 4px 0 var(--linha)}
 .felPills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .felPill{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:4px 12px 4px 8px;font-size:13px;font-weight:800;box-shadow:0 0 0 2px var(--linha)}
@@ -1404,15 +1409,17 @@ const Z = {
   tronco: { tunnel: true, name: 'Túnel do Tronco Oco', wall: ['#8e5d36', '#80522f'], floor: ['#6b4426', '#62401f'], road: ['#5d3b22', '#55361f'], rumble: ['#f3c98b', '#c0703a'], lane: '#f3c98b', light: '#ffe2a8', marks: 'centro' },
   novelo: { tunnel: true, name: 'Túnel dos Novelos', wall: ['#f29bb0', '#ea88a1'], floor: ['#d9728d', '#cd6682'], road: ['#a8566f', '#9d4e67'], rumble: ['#fff0f4', '#ffd166'], lane: '#fff0f4', light: '#fff7d6', marks: 'duas' },
   savana: { tunnel: false, name: 'Savana Dourada', sky: ['#ff9a5c', '#ffe0a3'], road: ['#7a5a45', '#6f5140'], grass: ['#dcb85e', '#d2ad52'], rumble: ['#fff3df', '#c8553d'], lane: '#fff3df', marks: 'duas' },
+  vale: { tunnel: false, name: 'Vale Dourado', sky: ['#2f9a9c', '#ffe3a6'], road: ['#9a8468', '#8f7a60'], grass: ['#8ed1a0', '#82c795'], rumble: ['#fff0c4', '#e8a23a'], lane: '#fff0c4', marks: 'dupla' },
+  arco: { tunnel: true, name: 'Túnel das Trepadeiras', wall: ['#3f9a6a', '#378d5f'], floor: ['#245c40', '#1f5238'], road: ['#8a7358', '#7f694f'], rumble: ['#ffe9a0', '#3f9a6a'], lane: '#ffe9a0', light: '#fff0b8', marks: 'centro' },
   cristais: { tunnel: false, name: 'Campos de Cristal', sky: ['#2a1f5e', '#b78cf0'], road: ['#5b4a8c', '#524282'], grass: ['#3b2f78', '#342a6e'], rumble: ['#e6d4ff', '#57e0f0'], lane: '#e6d4ff', marks: 'dupla' },
-  ruinas: { tunnel: false, name: 'Ruínas da Aurora', sky: ['#1f4a5c', '#f7c9a0'], road: ['#8a8576', '#807b6c'], grass: ['#55825f', '#4c7957'], rumble: ['#f3e9c8', '#b8923a'], lane: '#f3e9c8', marks: 'centro' },
+  ruinas: { tunnel: false, name: 'Trilha Lendária', sky: ['#120a3a', '#f29a7a'], road: ['#4b4175', '#433a6b'], grass: ['#2a2660', '#232054'], rumble: ['#ffd86b', '#7b5cff'], lane: '#ffe9a0', marks: 'centro' },
   selva: { tunnel: true, name: 'Túnel da Selva', wall: ['#2f7a3f', '#286b37'], floor: ['#1f5a2d', '#1b5028'], road: ['#4a3a2a', '#42352a'], rumble: ['#d9f2a0', '#7a5a2a'], lane: '#d9f2a0', light: '#fff2a8', marks: 'duas' },
   gruta: { tunnel: true, name: 'Gruta Brilhante', wall: ['#4a3a82', '#3f3175'], floor: ['#2e2358', '#271e4d'], road: ['#4a3f7c', '#433972'], rumble: ['#b9f3ff', '#4a3f7c'], lane: '#b9f3ff', light: '#d8f7ff', marks: 'centro' },
   feira: { tunnel: false, name: 'Feira Noturna', sky: ['#1b1440', '#8a3f7e'], road: ['#4a3d5c', '#433654'], grass: ['#2d2350', '#271e48'], rumble: ['#ffd166', '#ff6b8a'], lane: '#ffd166', marks: 'duas' },
   tenda: { tunnel: true, name: 'Tenda das Bandeirolas', wall: ['#7a2f5a', '#6c2751'], floor: ['#4a1c3a', '#421633'], road: ['#3d2a4a', '#372642'], rumble: ['#ffd166', '#e8453c'], lane: '#ffd166', light: '#fff0b8', marks: 'centro' },
   camara: { tunnel: false, name: 'Câmara de Cristal', sky: ['#0d0826', '#3b2e86'], road: ['#4d4180', '#463a76'], grass: ['#241a4f', '#1e1545'], rumble: ['#c9f4ff', '#8a6bff'], lane: '#c9f4ff', marks: 'dupla' },
   veio: { tunnel: true, name: 'Túnel dos Veios', wall: ['#2b2a6a', '#25245f'], floor: ['#171445', '#13113d'], road: ['#3a3a7a', '#343370'], rumble: ['#aef3ff', '#6a5bd0'], lane: '#aef3ff', light: '#e0fbff', marks: 'duas' },
-  portal: { tunnel: true, name: 'Corredor do Portal', wall: ['#2a4a52', '#243f47'], floor: ['#1a3238', '#162b31'], road: ['#6b6558', '#625d51'], rumble: ['#ffd166', '#6b6558'], lane: '#ffd166', light: '#fff0b8', marks: 'dupla' },
+  portal: { tunnel: true, name: 'Portal Estelar', wall: ['#2b1f6b', '#241a5e'], floor: ['#150f3a', '#110c33'], road: ['#4b4175', '#433a6b'], rumble: ['#ffd86b', '#7b5cff'], lane: '#ffe9a0', light: '#fff0b8', marks: 'dupla' },
   polo: { tunnel: false, name: 'Vila dos Elfos', sky: ['#1c2f6e', '#9cc0ea'], road: ['#b9d3ec', '#adc8e3'], grass: ['#f4f8fc', '#e6eef7'], rumble: ['#ffffff', '#e0334a'], lane: '#ffffff', marks: 'centro' },
   renas: { tunnel: false, name: 'Bosque das Renas', sky: ['#3a2a6e', '#f3b7c9'], road: ['#c6d6ea', '#bacbe2'], grass: ['#eef5fb', '#e0eaf5'], rumble: ['#ffffff', '#2f9e44'], lane: '#ffd84a', marks: 'duas' },
   guia: { tunnel: false, name: 'Céu da Estrela Guia', sky: ['#070b2e', '#3a3a8a'], road: ['#5a6aa8', '#52619e'], grass: ['#dfe8f7', '#d0dcf0'], rumble: ['#ffd84a', '#ffffff'], lane: '#ffd84a', marks: 'dupla' },
@@ -1420,7 +1427,7 @@ const Z = {
   fabrica: { tunnel: true, name: 'Túnel da Fábrica', wall: ['#b8323a', '#a62a32'], floor: ['#7a1f28', '#6e1a23'], road: ['#3f5a3a', '#385234'], rumble: ['#ffd84a', '#2f8f4f'], lane: '#ffd84a', light: '#fff1c9', marks: 'centro' }
 };
 
-const VERSAO = '3.5.8';
+const VERSAO = '3.6.0';
 const EDICAO = 'android'; /* o site do iPhone (GitHub Pages) troca para 'ios' na hora de publicar */
 const IOS = EDICAO === 'ios';
 const VERSAO_TXT = VERSAO + (IOS ? ' iOS' : '');
@@ -1605,13 +1612,13 @@ const ADM_PADRAO = { pedMax: 6, pedGatos: 4, bonusPacote: 10, espComumMin: 5, es
 let ADM = { v: {}, precos: {}, corpos: {}, pelos: {}, chances: {} };
 try { const a = JSON.parse(ler('pegagatos.admin') || 'null'); if (a && typeof a === 'object') { if (a.v && typeof a.v === 'object') ADM.v = a.v; if (a.precos && typeof a.precos === 'object') ADM.precos = a.precos; if (a.corpos && typeof a.corpos === 'object') ADM.corpos = a.corpos; if (a.pelos && typeof a.pelos === 'object') ADM.pelos = a.pelos; if (a.chances && typeof a.chances === 'object') ADM.chances = a.chances; } } catch (e) {}
 try { const a = JSON.parse(ler('pegagatos.admin') || 'null'); if (a && typeof a.regV === 'number') ADM.regV = a.regV; } catch (e) {}
-if (ADM.regV !== 2) {
+if (!(ADM.regV >= 2)) {
   const mv = n => (n >= 4 ? n + 1 : n), ch = {}, pr = {};
   for (const k in ADM.chances || {}) ch[mv(+k)] = ADM.chances[k];
   for (const k in ADM.precos || {}) { const m = /^reg\.(\d+)$/.exec(k); pr[m ? 'reg.' + mv(+m[1]) : k] = ADM.precos[k]; }
   ADM.chances = ch; ADM.precos = pr; ADM.regV = 2;
 }
-if (ADM.regV !== 3) {
+if (!(ADM.regV >= 3)) {
   const mv = n => (n >= 7 ? n + 2 : n >= 5 ? n + 1 : n), ch = {}, pr = {};
   for (const k in ADM.chances || {}) ch[mv(+k)] = ADM.chances[k];
   for (const k in ADM.precos || {}) { const m = /^reg\.(\d+)$/.exec(k); pr[m ? 'reg.' + mv(+m[1]) : k] = ADM.precos[k]; }
@@ -1929,7 +1936,7 @@ if (typeof save.regiao !== 'number') save.regiao = 0;
 if (typeof save.nivelPago !== 'number') save.nivelPago = nivelDe(save.xp).n;
 if (!Array.isArray(save.regioes)) { save.regioes = [0]; [120, 400, 900, 1800].forEach((lim, q) => { if (save.xp >= lim) save.regioes.push(q + 1); }); }
 /* 3.1: o Bosque do Outono entrou como 5ª região; as regiões depois dele andam uma casa (quem já tinha a Grande Rota ganha o Bosque) */
-if (save.regV !== 2) {
+if (!(save.regV >= 2)) {
   const mv = n => (n >= 4 ? n + 1 : n), mvObj = o => { const r = {}; for (const k in o) r[mv(+k)] = o[k]; return r; };
   save.regioes = save.regioes.map(mv);
   if (save.regioes.indexOf(5) >= 0 && save.regioes.indexOf(4) < 0) save.regioes.push(4);
@@ -1937,7 +1944,7 @@ if (save.regV !== 2) {
   save.regV = 2;
 }
 /* 3.4: Feira Noturna (6ª) e Caverna de Cristal Antigo (9ª) entraram no meio; Grande Rota, Vale e Trilha andam de casa */
-if (save.regV !== 3) {
+if (!(save.regV >= 3)) {
   const mv = n => (n >= 7 ? n + 2 : n >= 5 ? n + 1 : n), mvObj = o => { const r = {}; for (const k in o) r[mv(+k)] = o[k]; return r; };
   save.regioes = save.regioes.map(mv);
   save.regiao = mv(save.regiao); save.estrelas = mvObj(save.estrelas || {}); save.melhorReg = mvObj(save.melhorReg || {});
@@ -2618,9 +2625,9 @@ const REGIOES = [
   { nome: 'Grande Rota Selvagem', nivel: 7, preco: 1500, xp: 1800, desc: 'Todas as paisagens numa rota só. Raros, todos os épicos e até lendários.',
     gatos: ['bengal', 'maine coon'], epicos: null, lendarios: ['tigre branco', 'tigre preto', 'leão branco', 'leão negro'], chE: 0.18, chL: 0.02,
     pista: [[90, 0, 'savana'], [60, 1.5, 'savana'], [30, 0, 'savana'], [40, 0, 'selva'], [80, -3, 'selva'], [80, 4, 'selva'], [30, 0, 'selva'], [50, 0, 'savana'], [120, 2.2, 'savana'], [40, 0, 'savana'], [120, -2.2, 'savana'], [30, 0, 'savana'], [30, 0, 'selva'], [70, 4, 'selva'], [70, -4, 'selva'], [70, 4, 'selva'], [30, 0, 'selva'], [40, 0, 'savana'], [50, 3.5, 'savana'], [50, -3.5, 'savana'], [50, 3.5, 'savana'], [50, -3.5, 'savana'], [40, 0, 'savana'], [30, 0, 'selva'], [90, 5, 'selva'], [90, -5, 'selva'], [60, 3, 'selva'], [30, 0, 'selva'], [120, 0, 'savana'], [40, 5, 'savana'], [40, -5, 'savana'], [100, 0, 'savana'], [30, 0, 'selva'], [100, -6, 'selva'], [100, 6, 'selva'], [70, -4, 'selva'], [30, 0, 'selva'], [40, 0, 'savana'], [60, 2, 'savana'], [30, 0, 'selva'], [70, -3, 'selva'], [30, 0, 'selva'], [40, 0, 'savana']] },
-  { nome: 'Vale dos Raros', nivel: 8, preco: 3000, xp: 99999, desc: 'Praia, neve e novelos onde só aparecem gatos raros para cima. Dizem que um gato mago já passou por aqui.',
+  { nome: 'Vale dos Raros', nivel: 8, preco: 3000, xp: 99999, desc: 'Um vale dourado com arcos de pedra, flores gigantes e lanternas flutuantes. Só aparecem gatos raros para cima. Dizem que um gato mago já passou por aqui.',
     gatos: ['creme', 'ragdoll', 'azul russo', 'british shorthair', 'persa', 'maine coon', 'bengal', 'sphynx'], epicos: null, lendarios: null, miticos: ['gato mago'], chE: 0.3, chL: 0.07, chM: 0.0005,
-    pista: [[80, 0, 'cristais'], [100, 2.5, 'cristais'], [30, 0, 'gruta'], [80, -4.5, 'gruta'], [30, 0, 'gruta'], [60, 0, 'cristais'], [50, 4, 'cristais'], [50, -4, 'cristais'], [30, 0, 'gruta'], [100, 6, 'gruta'], [30, 0, 'gruta'], [60, 0, 'cristais']] },
+    pista: [[80, 0, 'vale'], [100, 2.5, 'vale'], [30, 0, 'arco'], [80, -4.5, 'arco'], [30, 0, 'arco'], [60, 0, 'vale'], [50, 4, 'vale'], [50, -4, 'vale'], [30, 0, 'arco'], [100, 6, 'arco'], [30, 0, 'arco'], [60, 0, 'vale']] },
   { nome: 'Caverna de Cristal Antigo', nivel: 9, preco: 4000, xp: 99999, desc: 'Câmaras de cristal e veios brilhantes. Difícil: muitos felinos e, com sorte, um mítico.',
     gatos: ['azul russo', 'ragdoll', 'british shorthair', 'persa', 'maine coon', 'bengal', 'sphynx'], epicos: null, lendarios: null, miticos: ['grifo', 'dragão preto', 'gato fênix'], chE: 0.28, chL: 0.12, chM: 0.003,
     pista: [[80, 0, 'camara'], [100, 3, 'camara'], [40, 0, 'camara'], [30, 0, 'veio'], [80, -5, 'veio'], [80, 5, 'veio'], [30, 0, 'veio'], [60, 0, 'camara'], [50, -4, 'camara'], [50, 4, 'camara'], [30, 0, 'veio'], [100, 6, 'veio'], [30, 0, 'veio'], [60, 0, 'camara']] },
@@ -3140,7 +3147,19 @@ function continuar() {
   if (state !== 'pause') return;
   state = antesPausa; telaPausa.hidden = true;
 }
+/* o melhor da região e o recorde nunca ficam abaixo do que as estrelas já provam (quem ganhou estrelas antes do "Melhor" existir ou teve o progresso trocado) */
+function reconciliarMelhor() {
+  let mudou = false;
+  for (const k in (save.estrelas || {})) {
+    const e = save.estrelas[k] | 0, m = METAS_EST[+k]; if (!m || e < 1) continue;
+    const piso = m[Math.min(e, m.length) - 1];
+    if ((save.melhorReg[k] || 0) < piso) { save.melhorReg[k] = piso; mudou = true; }
+    if (save.recorde < piso) { save.recorde = piso; mudou = true; }
+  }
+  if (mudou) salvar();
+}
 function atualizarMenu() {
+  reconciliarMelhor();
   atualizarHotel();
   const prontos = save.pedidos.filter(pd => pd.pronto).length;
   $('badgeAbrigo').hidden = !prontos; $('badgeAbrigo').textContent = prontos;
@@ -4592,6 +4611,27 @@ function anel(p, g, z, ultimo, fator) {
       ctx.globalAlpha = 0.25 * pul; ctx.fillStyle = cc; ctx.beginPath(); ctx.arc(cx, cy - w * 0.2, w * 0.3, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
       ctx.fillStyle = cc; for (const [dx, h] of [[-0.07, 0.22], [0, 0.34], [0.07, 0.18]]) { ctx.beginPath(); ctx.moveTo(cx + (dx - 0.04) * w, cy); ctx.lineTo(cx + dx * w, cy - h * w); ctx.lineTo(cx + (dx + 0.04) * w, cy); ctx.closePath(); ctx.fill(); }
     }
+  } else if (g.zone === 'arco') {
+    /* trepadeiras floridas e lanternas de papel penduradas */
+    if (g.i % 3 === 0) {
+      for (const d of [-1, 1]) {
+        const vx = p.x + d * w * (0.35 + ((g.i * 11) % 6) * 0.16), len = w * (0.25 + ((g.i * 5) % 4) * 0.14);
+        ctx.strokeStyle = '#1f6a40'; ctx.lineWidth = Math.max(1, w * 0.03); ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(vx, top + w * 0.08); ctx.quadraticCurveTo(vx + Math.sin(relogio + g.i + d) * w * 0.04, top + len * 0.6, vx, top + len); ctx.stroke();
+        ctx.fillStyle = ['#ff9fc4', '#ffd84a', '#ffffff'][(g.i + (d > 0 ? 1 : 0)) % 3]; ctx.beginPath(); ctx.arc(vx, top + len, w * 0.05, 0, 7); ctx.fill();
+      }
+    }
+    if (g.i % 5 === 1) {
+      const lx = p.x + lado * w * 0.9, ly = top + w * 0.5, pul = 0.6 + 0.4 * Math.sin(relogio * 3 + g.i);
+      ctx.globalAlpha = 0.3 * pul; ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(lx, ly, w * 0.24, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = 'rgba(60,50,40,.6)'; ctx.lineWidth = Math.max(1, w * 0.012); ctx.beginPath(); ctx.moveTo(lx, top + w * 0.08); ctx.lineTo(lx, ly - w * 0.11); ctx.stroke();
+      ctx.fillStyle = '#ff7a4a'; ctx.beginPath(); ctx.ellipse(lx, ly, w * 0.08, w * 0.11, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#ffe07a'; ctx.beginPath(); ctx.ellipse(lx, ly, w * 0.03, w * 0.05, 0, 0, 7); ctx.fill();
+    }
+    if (g.i % 7 === 3) {
+      const fx = p.x - lado * w * 1.45, fy = p.y - w * 0.15;
+      for (const [dx, h, c] of [[-0.07, 0.12, '#ff9fc4'], [0, 0.2, '#ffd84a'], [0.07, 0.1, '#ffffff']]) { ctx.strokeStyle = '#2f7a46'; ctx.lineWidth = Math.max(1, w * 0.02); ctx.beginPath(); ctx.moveTo(fx + dx * w, fy); ctx.lineTo(fx + dx * w, fy - h * w); ctx.stroke(); ctx.fillStyle = c; ctx.beginPath(); ctx.arc(fx + dx * w, fy - h * w, w * 0.04, 0, 7); ctx.fill(); }
+    }
   } else if (g.zone === 'gruta') {
     if (g.i % 2 === 0) {
       ctx.fillStyle = '#6a58b0';
@@ -4603,21 +4643,84 @@ function anel(p, g, z, ultimo, fator) {
       ctx.fillStyle = cc; ctx.beginPath(); ctx.moveTo(cx - w * 0.07, cy); ctx.lineTo(cx - w * 0.05, cy - w * 0.25); ctx.lineTo(cx, cy - w * 0.36); ctx.lineTo(cx + w * 0.05, cy - w * 0.25); ctx.lineTo(cx + w * 0.07, cy); ctx.closePath(); ctx.fill();
     }
   } else if (g.zone === 'portal') {
-    if (g.i % 5 === 1) {
-      const rx = p.x + lado * w * 1.5, ry = p.y - w * 1.0;
-      ctx.strokeStyle = '#ffd166'; ctx.lineWidth = Math.max(1, w * 0.025); ctx.globalAlpha = 0.45 + 0.4 * Math.sin(relogio * 2 + g.i);
-      ctx.beginPath(); ctx.arc(rx, ry, w * 0.16, 0, 7); ctx.moveTo(rx, ry - w * 0.1); ctx.lineTo(rx + w * 0.09, ry + w * 0.06); ctx.lineTo(rx - w * 0.09, ry + w * 0.06); ctx.closePath(); ctx.stroke(); ctx.globalAlpha = 1;
+    /* portal estelar: anéis de runas, névoa colorida e estrelas */
+    const pul = 0.5 + 0.5 * Math.sin(relogio * 2 + g.i * 0.6);
+    if (g.i % 4 === 1) {
+      const rx = p.x + lado * w * 1.35, ry = p.y - w * (0.8 + ((g.i * 7) % 4) * 0.12), rr = w * 0.2;
+      ctx.globalAlpha = 0.2 * pul; ctx.fillStyle = '#9a7bff'; ctx.beginPath(); ctx.arc(rx, ry, rr * 1.6, 0, 7); ctx.fill();
+      ctx.globalAlpha = 0.55 + 0.4 * pul; ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = Math.max(1, w * 0.02);
+      ctx.beginPath(); ctx.arc(rx, ry, rr, 0, 7); ctx.stroke();
+      ctx.lineWidth = Math.max(1, w * 0.012); ctx.beginPath(); ctx.arc(rx, ry, rr * 0.68, 0, 7); ctx.stroke();
+      for (let q = 0; q < 6; q++) { const a2 = q / 6 * Math.PI * 2 + relogio * 0.4; ctx.beginPath(); ctx.moveTo(rx + Math.cos(a2) * rr * 0.72, ry + Math.sin(a2) * rr * 0.72); ctx.lineTo(rx + Math.cos(a2) * rr * 0.95, ry + Math.sin(a2) * rr * 0.95); ctx.stroke(); }
+      ctx.globalAlpha = 1;
     }
-    if (g.i % 7 === 3) {
-      const fx = p.x - lado * w * 1.5, fy = p.y - w * 0.9, f = Math.sin(relogio * 9 + g.i);
-      ctx.globalAlpha = 0.25; ctx.fillStyle = '#ffb347'; ctx.beginPath(); ctx.arc(fx, fy, w * 0.22, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
-      ctx.fillStyle = '#ff7a2f'; ctx.beginPath(); ctx.ellipse(fx, fy, w * 0.05, w * (0.09 + f * 0.012), 0, 0, 7); ctx.fill(); ctx.fillStyle = '#ffd84a'; ctx.beginPath(); ctx.ellipse(fx, fy + w * 0.02, w * 0.025, w * 0.05, 0, 0, 7); ctx.fill();
+    if (g.i % 3 === 0) {
+      for (let q = 0; q < 5; q++) { const sx = p.x + Math.sin(g.i * 12.9 + q * 4.1) * w * 1.5, sy = p.y - w * (0.2 + ((g.i * 7 + q * 13) % 17) / 17 * 1.6); ctx.globalAlpha = 0.4 + 0.6 * Math.abs(Math.sin(relogio * 2 + q + g.i)); ctx.fillStyle = q % 2 ? '#fff' : '#ffe27a'; ctx.fillRect(sx, sy, Math.max(1, w * 0.02), Math.max(1, w * 0.02)); }
+      ctx.globalAlpha = 1;
+    }
+    if (g.i % 5 === 3) {
+      const nx = p.x - lado * w * 1.3, ny = p.y - w * 1.0, cn = g.i % 10 < 5 ? '#ff8fd0' : '#6fd8ff';
+      ctx.globalAlpha = 0.16 + 0.1 * pul; ctx.fillStyle = cn; ctx.beginPath(); ctx.arc(nx, ny, w * 0.4, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+    }
+    if (g.i % 8 === 4) {
+      const fx = p.x + lado * w * 1.45, fy = p.y - w * 0.12;
+      ctx.globalAlpha = 0.3 * pul; ctx.fillStyle = '#8a5cff'; ctx.beginPath(); ctx.arc(fx, fy - w * 0.2, w * 0.28, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+      ctx.fillStyle = '#ffd86b'; ctx.beginPath(); ctx.moveTo(fx - w * 0.05, fy); ctx.lineTo(fx - w * 0.035, fy - w * 0.3); ctx.lineTo(fx, fy - w * 0.42); ctx.lineTo(fx + w * 0.035, fy - w * 0.3); ctx.lineTo(fx + w * 0.05, fy); ctx.closePath(); ctx.fill();
     }
   }
 }
 const COPAS = ['#ffb38a', '#7fd3c2', '#ffd98a', '#f4a3b8'];
 const COPAS2 = ['#ffd2b8', '#b5ece0', '#ffeab8', '#fbcbd8'];
 const COPAS_OUT = ['#e8742f', '#d9442f', '#f2b33d', '#c9612b'], COPAS_OUT2 = ['#ffb27a', '#ff8a6e', '#ffe08a', '#f3a06c'];
+/* Vale dos Raros: arco de pedra, flor gigante, pedra com runa e lanterna balão */
+function arcoPedra(x, y, s) {
+  if (s < 3) return;
+  const lw = Math.max(1, s * 0.01), w = s * 0.34, h = s * 0.46;
+  sombraChao(x, y, w * 0.7, s * 0.04);
+  ctx.strokeStyle = LIN; ctx.lineWidth = lw; ctx.lineJoin = 'round';
+  ctx.fillStyle = '#cdbf9f';
+  ctx.beginPath(); ctx.moveTo(x - w / 2, y); ctx.lineTo(x - w / 2, y - h * 0.6); ctx.quadraticCurveTo(x - w / 2, y - h, x, y - h); ctx.quadraticCurveTo(x + w / 2, y - h, x + w / 2, y - h * 0.6); ctx.lineTo(x + w / 2, y);
+  ctx.lineTo(x + w * 0.3, y); ctx.lineTo(x + w * 0.3, y - h * 0.6); ctx.quadraticCurveTo(x + w * 0.3, y - h * 0.8, x, y - h * 0.8); ctx.quadraticCurveTo(x - w * 0.3, y - h * 0.8, x - w * 0.3, y - h * 0.6); ctx.lineTo(x - w * 0.3, y); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#b3a584'; ctx.fillRect(x - w * 0.09, y - h - s * 0.012, w * 0.18, s * 0.04);
+  ctx.strokeStyle = '#3f9a5a'; ctx.lineWidth = Math.max(1, s * 0.014); ctx.lineCap = 'round';
+  for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + d * w * 0.42, y - h * 0.9); ctx.quadraticCurveTo(x + d * w * 0.5 + Math.sin(relogio + d) * s * 0.01, y - h * 0.55, x + d * w * 0.4, y - h * 0.2); ctx.stroke(); }
+  if (s > 12) for (const [dx, dy, c] of [[-0.42, -0.5, '#ff9fc4'], [0.5, -0.35, '#ffd84a'], [-0.38, -0.25, '#ffffff'], [0.42, -0.72, '#ff9fc4']]) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + dx * w, y + dy * h, s * 0.016, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#ffd84a'; ctx.globalAlpha = 0.6 + 0.35 * Math.sin(relogio * 2 + x * 0.01); caminhoEstrela(ctx, x, y - h * 1.12, s * 0.035, s * 0.015); ctx.fill(); ctx.globalAlpha = 1;
+}
+function florGigante(x, y, s, o) {
+  if (s < 3) return;
+  const lw = Math.max(1, s * 0.01), cor = (Math.abs(Math.floor(o * 10)) % 3) === 0 ? ['#ff9fc4', '#ffd0e2'] : (Math.abs(Math.floor(o * 10)) % 3) === 1 ? ['#ffd84a', '#fff0a8'] : ['#8fd8ff', '#d4f0ff'];
+  sombraChao(x, y, s * 0.12, s * 0.03);
+  ctx.strokeStyle = '#2f7a46'; ctx.lineWidth = s * 0.025; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + s * 0.02, y - s * 0.25, x, y - s * 0.5); ctx.stroke();
+  ctx.fillStyle = '#4fae6a'; ctx.beginPath(); ctx.ellipse(x - s * 0.07, y - s * 0.17, s * 0.07, s * 0.03, -0.5, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(x + s * 0.08, y - s * 0.28, s * 0.07, s * 0.03, 0.5, 0, 7); ctx.fill();
+  ctx.strokeStyle = LIN; ctx.lineWidth = lw;
+  const fy = y - s * 0.52, n = 7;
+  for (let q = 0; q < n; q++) { const a = q / n * Math.PI * 2 + Math.sin(relogio * 0.8) * 0.05; ctx.fillStyle = cor[q % 2]; ctx.beginPath(); ctx.ellipse(x + Math.cos(a) * s * 0.1, fy + Math.sin(a) * s * 0.1, s * 0.07, s * 0.045, a, 0, 7); ctx.fill(); if (s > 30) ctx.stroke(); }
+  ctx.fillStyle = '#ffb02e'; ctx.beginPath(); ctx.arc(x, fy, s * 0.055, 0, 7); ctx.fill(); if (s > 30) ctx.stroke();
+}
+function pedraRuna(x, y, s) {
+  if (s < 3) return;
+  const lw = Math.max(1, s * 0.01);
+  sombraChao(x, y, s * 0.17, s * 0.035);
+  ctx.strokeStyle = LIN; ctx.lineWidth = lw; ctx.lineJoin = 'round';
+  for (const [dx, dy, rx, ry, c] of [[0, -0.05, 0.14, 0.07, '#a8a291'], [0.01, -0.15, 0.1, 0.06, '#bdb7a4'], [-0.005, -0.23, 0.065, 0.05, '#cfc9b6']]) { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(x + dx * s, y + dy * s, rx * s, ry * s, 0, 0, 7); ctx.fill(); if (s > 20) ctx.stroke(); }
+  const pul = 0.5 + 0.5 * Math.sin(relogio * 2.2 + x * 0.01);
+  ctx.globalAlpha = 0.25 * pul; ctx.fillStyle = '#7ff0d8'; ctx.beginPath(); ctx.arc(x, y - s * 0.16, s * 0.17, 0, 7); ctx.fill();
+  ctx.globalAlpha = 0.55 + 0.45 * pul; ctx.strokeStyle = '#3fe0c0'; ctx.lineWidth = Math.max(1, s * 0.012);
+  ctx.beginPath(); ctx.arc(x, y - s * 0.15, s * 0.035, 0, 7); ctx.moveTo(x, y - s * 0.19); ctx.lineTo(x, y - s * 0.11); ctx.moveTo(x - s * 0.04, y - s * 0.15); ctx.lineTo(x + s * 0.04, y - s * 0.15); ctx.stroke(); ctx.globalAlpha = 1;
+}
+function lanternaBalao(x, y, s) {
+  if (s < 3) return;
+  const lw = Math.max(1, s * 0.008), by = y - s * (0.46 + Math.sin(relogio * 1.2 + x * 0.01) * 0.03);
+  ctx.strokeStyle = 'rgba(60,50,40,.55)'; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, by + s * 0.1); ctx.stroke();
+  sombraChao(x, y, s * 0.06, s * 0.015);
+  const pul = 0.6 + 0.4 * Math.sin(relogio * 3 + x * 0.02);
+  ctx.globalAlpha = 0.32 * pul; ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(x, by, s * 0.22, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.strokeStyle = LIN; ctx.lineWidth = lw * 1.4; ctx.fillStyle = '#ff7a4a';
+  ctx.beginPath(); ctx.moveTo(x, by - s * 0.12); ctx.quadraticCurveTo(x + s * 0.12, by - s * 0.07, x + s * 0.09, by + s * 0.05); ctx.lineTo(x - s * 0.09, by + s * 0.05); ctx.quadraticCurveTo(x - s * 0.12, by - s * 0.07, x, by - s * 0.12); ctx.closePath(); ctx.fill(); if (s > 20) ctx.stroke();
+  ctx.fillStyle = '#ffe07a'; ctx.beginPath(); ctx.ellipse(x, by - s * 0.01, s * 0.04, s * 0.05, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#7a3a1f'; ctx.fillRect(x - s * 0.05, by + s * 0.05, s * 0.1, s * 0.015);
+}
 /* Bosque do Outono: cogumelo gigante e abóboras na beira da pista */
 function cogumeloGigante(x, y, s) {
   if (s < 2) return;
@@ -4845,6 +4948,63 @@ function cristal(x, y, s, v) {
   }
   if (s > 25) { ctx.fillStyle = '#ffffff'; caminhoEstrela(ctx, x + Math.sin(relogio * 1.3 + x) * s * 0.1, y - s * 0.52, s * 0.045 * pul, s * 0.015); ctx.fill(); }
 }
+/* Trilha Lendária: obelisco com runa, cristal dourado flutuante, braseiro violeta e gato guardião alado */
+function obeliscoLenda(x, y, s) {
+  if (s < 3) return;
+  const lw = Math.max(1, s * 0.01), h = s * 0.8, pul = 0.5 + 0.5 * Math.sin(relogio * 2 + x * 0.01);
+  sombraChao(x, y, s * 0.16, s * 0.035);
+  ctx.globalAlpha = 0.18 + 0.12 * pul; ctx.fillStyle = '#9a7bff'; ctx.beginPath(); ctx.arc(x, y - h * 0.55, s * 0.28, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.strokeStyle = LIN; ctx.lineWidth = lw; ctx.lineJoin = 'round';
+  ctx.fillStyle = '#4a4290'; ctx.fillRect(x - s * 0.1, y - s * 0.05, s * 0.2, s * 0.05); ctx.strokeRect(x - s * 0.1, y - s * 0.05, s * 0.2, s * 0.05);
+  ctx.fillStyle = '#5b52aa'; ctx.beginPath(); ctx.moveTo(x - s * 0.07, y - s * 0.05); ctx.lineTo(x - s * 0.05, y - h); ctx.lineTo(x, y - h - s * 0.08); ctx.lineTo(x + s * 0.05, y - h); ctx.lineTo(x + s * 0.07, y - s * 0.05); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,.13)'; ctx.beginPath(); ctx.moveTo(x, y - s * 0.05); ctx.lineTo(x, y - h - s * 0.08); ctx.lineTo(x + s * 0.05, y - h); ctx.lineTo(x + s * 0.07, y - s * 0.05); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#ffd86b'; ctx.globalAlpha = 0.55 + 0.45 * pul; ctx.lineWidth = Math.max(1, s * 0.012);
+  for (const [dy, k] of [[0.25, 0], [0.42, 1], [0.58, 2]]) { const yy = y - h * dy - s * 0.06; ctx.beginPath(); if (k === 0) { ctx.arc(x, yy, s * 0.022, 0, 7); } else if (k === 1) { ctx.moveTo(x - s * 0.025, yy + s * 0.02); ctx.lineTo(x, yy - s * 0.025); ctx.lineTo(x + s * 0.025, yy + s * 0.02); ctx.closePath(); } else { ctx.moveTo(x - s * 0.025, yy); ctx.lineTo(x + s * 0.025, yy); ctx.moveTo(x, yy - s * 0.025); ctx.lineTo(x, yy + s * 0.025); } ctx.stroke(); }
+  ctx.globalAlpha = 1;
+  const ry = y - h - s * 0.2 + Math.sin(relogio * 1.4 + x * 0.02) * s * 0.02;
+  ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = Math.max(1, s * 0.014); ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.ellipse(x, ry, s * 0.1, s * 0.03, 0, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+}
+function cristalFlutuante(x, y, s) {
+  if (s < 3) return;
+  const by = y - s * (0.42 + Math.sin(relogio * 1.3 + x * 0.015) * 0.03), pul = 0.5 + 0.5 * Math.sin(relogio * 2.4 + x * 0.02), lw = Math.max(1, s * 0.01);
+  ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.beginPath(); ctx.ellipse(x, y, s * 0.09, s * 0.022, 0, 0, 7); ctx.fill();
+  ctx.globalAlpha = 0.22 + 0.16 * pul; ctx.fillStyle = '#ffd86b'; ctx.beginPath(); ctx.arc(x, by, s * 0.24, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.strokeStyle = LIN; ctx.lineWidth = lw; ctx.lineJoin = 'round';
+  ctx.fillStyle = '#ffcf4a'; ctx.beginPath(); ctx.moveTo(x, by - s * 0.17); ctx.lineTo(x + s * 0.085, by); ctx.lineTo(x, by + s * 0.17); ctx.lineTo(x - s * 0.085, by); ctx.closePath(); ctx.fill(); if (s > 18) ctx.stroke();
+  ctx.fillStyle = '#fff1a8'; ctx.beginPath(); ctx.moveTo(x, by - s * 0.17); ctx.lineTo(x + s * 0.085, by); ctx.lineTo(x, by); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#b79bff'; ctx.lineWidth = Math.max(1, s * 0.011); ctx.globalAlpha = 0.8;
+  ctx.beginPath(); ctx.ellipse(x, by, s * 0.16, s * 0.045, relogio * 0.8, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+}
+function braseiroLenda(x, y, s) {
+  if (s < 3) return;
+  const lw = Math.max(1, s * 0.01), f = Math.sin(relogio * 8 + x * 0.05), g = Math.sin(relogio * 5.3 + x * 0.03);
+  sombraChao(x, y, s * 0.14, s * 0.03);
+  ctx.globalAlpha = 0.28; ctx.fillStyle = '#b48bff'; ctx.beginPath(); ctx.arc(x, y - s * 0.42, s * 0.3, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.strokeStyle = LIN; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.fillStyle = '#4a4290';
+  ctx.beginPath(); ctx.moveTo(x - s * 0.05, y); ctx.lineTo(x - s * 0.03, y - s * 0.28); ctx.lineTo(x + s * 0.03, y - s * 0.28); ctx.lineTo(x + s * 0.05, y); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ffd86b'; ctx.beginPath(); ctx.moveTo(x - s * 0.11, y - s * 0.34); ctx.lineTo(x + s * 0.11, y - s * 0.34); ctx.lineTo(x + s * 0.06, y - s * 0.26); ctx.lineTo(x - s * 0.06, y - s * 0.26); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#8a5cff'; ctx.beginPath(); ctx.moveTo(x - s * 0.08, y - s * 0.33); ctx.quadraticCurveTo(x - s * 0.09 + f * s * 0.012, y - s * 0.46, x + g * s * 0.01, y - s * (0.62 + f * 0.025)); ctx.quadraticCurveTo(x + s * 0.09, y - s * 0.46, x + s * 0.08, y - s * 0.33); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#d9c2ff'; ctx.beginPath(); ctx.moveTo(x - s * 0.045, y - s * 0.33); ctx.quadraticCurveTo(x + g * s * 0.01, y - s * (0.5 + f * 0.015), x + s * 0.045, y - s * 0.33); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ffe9a0'; for (let q = 0; q < 3; q++) { const e = (relogio * 0.7 + q / 3) % 1; ctx.globalAlpha = 1 - e; ctx.beginPath(); ctx.arc(x + Math.sin(q * 2 + relogio) * s * 0.05, y - s * (0.45 + e * 0.35), s * 0.012, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
+}
+function guardiaoGato(x, y, s) {
+  if (s < 3) return;
+  const lw = Math.max(1, s * 0.01), pul = 0.6 + 0.4 * Math.sin(relogio * 2.4 + x * 0.01);
+  sombraChao(x, y, s * 0.2, s * 0.04);
+  ctx.strokeStyle = LIN; ctx.lineWidth = lw; ctx.lineJoin = 'round';
+  ctx.fillStyle = '#4a4290'; ctx.fillRect(x - s * 0.12, y - s * 0.12, s * 0.24, s * 0.12); ctx.strokeRect(x - s * 0.12, y - s * 0.12, s * 0.24, s * 0.12);
+  ctx.fillStyle = '#ffd86b'; ctx.fillRect(x - s * 0.12, y - s * 0.12, s * 0.24, s * 0.015);
+  /* asas */
+  ctx.fillStyle = '#6a60c0';
+  for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + d * s * 0.05, y - s * 0.3); ctx.quadraticCurveTo(x + d * s * 0.26, y - s * 0.36, x + d * s * 0.3, y - s * 0.62); ctx.quadraticCurveTo(x + d * s * 0.2, y - s * 0.52, x + d * s * 0.12, y - s * 0.52); ctx.quadraticCurveTo(x + d * s * 0.16, y - s * 0.44, x + d * s * 0.05, y - s * 0.42); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  /* corpo e cabeça */
+  ctx.fillStyle = '#7a70d0';
+  ctx.beginPath(); ctx.ellipse(x, y - s * 0.27, s * 0.09, s * 0.15, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x, y - s * 0.5, s * 0.075, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x - s * 0.07, y - s * 0.54); ctx.lineTo(x - s * 0.065, y - s * 0.63); ctx.lineTo(x - s * 0.02, y - s * 0.57); ctx.moveTo(x + s * 0.07, y - s * 0.54); ctx.lineTo(x + s * 0.065, y - s * 0.63); ctx.lineTo(x + s * 0.02, y - s * 0.57); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ffd86b'; ctx.beginPath(); ctx.arc(x, y - s * 0.4, s * 0.018, 0, 7); ctx.fill();
+  if (s > 12) { ctx.globalAlpha = pul; ctx.fillStyle = '#ffe27a'; for (const d of [-1, 1]) { ctx.beginPath(); ctx.ellipse(x + d * s * 0.03, y - s * 0.5, s * 0.014, s * 0.02, 0, 0, 7); ctx.fill(); } ctx.globalAlpha = 0.25 * pul; ctx.beginPath(); ctx.arc(x, y - s * 0.5, s * 0.16, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+}
 function colunaRuina(x, y, s, quebrada) {
   if (s < 2) return;
   const lw = Math.max(1, s * 0.012), h = s * (quebrada ? 0.36 : 0.62);
@@ -5054,10 +5214,11 @@ function cenario(zona, x, y, s, v, o) {
   else if (zona === 'neve') { if (v === 3) bonecoGato(x, y, s); else if (v === 2) igluNeve(x, y, s); else pinheiro(x, y, s); }
   else if (zona === 'outono') { if (v < 2) arvore(x, y, s, v + (o > 0 ? 2 : 0), true); else if (v === 2) cogumeloGigante(x, y, s); else aboboras(x, y, s); }
   else if (zona === 'savana') { if (v < 2) acaciaSavana(x, y, s, v); else if (v === 2) baoba(x, y, s); else rochaCapim(x, y, s); }
+  else if (zona === 'vale') { if (v === 0) arcoPedra(x, y, s * 1.5); else if (v === 1) florGigante(x, y, s * 1.2, o); else if (v === 2) pedraRuna(x, y, s * 1.1); else lanternaBalao(x, y, s * 1.2); }
   else if (zona === 'cristais') cristal(x, y, s, v);
   else if (zona === 'feira') { if (v === 0 || v === 1) barracaFeira(x, y, s * 2.4, v); else if (v === 2) postLanterna(x, y, s * 1.9); else if (v === 3) baloesFeira(x, y, s * 2.1); else if (v === 4) carrinhoPipoca(x, y, s * 2.1); else arcoLuzes(x, y, s * 2.3); }
   else if (zona === 'camara') { if (v < 2) pilarCristal(x, y, s, v); else cristal(x, y, s, v); }
-  else if (zona === 'ruinas') { if (v === 0) colunaRuina(x, y, s, false); else if (v === 1) colunaRuina(x, y, s, true); else if (v === 2) brasaRuina(x, y, s); else estatuaGato(x, y, s); }
+  else if (zona === 'ruinas') { if (v === 0) obeliscoLenda(x, y, s * 1.35); else if (v === 1) cristalFlutuante(x, y, s * 1.2); else if (v === 2) braseiroLenda(x, y, s * 1.2); else guardiaoGato(x, y, s * 1.5); }
   else {
     if (v === 0) poste(x, y, s, o);
     else if (v === 1) { poste(x, y, s, o); hidrante(x + (o < 0 ? 1 : -1) * s * 0.3, y, s); }
@@ -5085,6 +5246,9 @@ function detalheChao(zona, x, y, s, v) {
     if (zona !== 'neve' && v === 2 && s > 6) { ctx.fillStyle = ['#ff7a5c', '#5fd0b8', '#ffd84a'][Math.floor(x) % 3]; ctx.fillRect(x - s * 0.03, y - s * 0.05, s * 0.06, s * 0.05); ctx.fillStyle = '#fff'; ctx.fillRect(x - s * 0.006, y - s * 0.05, s * 0.012, s * 0.05); }
     ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(x, y, s * 0.1, s * 0.035, 0, Math.PI, 0); ctx.fill();
     if (v === 3) { ctx.fillStyle = '#bfe8ff'; ctx.beginPath(); ctx.moveTo(x, y - s * 0.1); ctx.lineTo(x + s * 0.025, y - s * 0.03); ctx.lineTo(x - s * 0.025, y - s * 0.03); ctx.fill(); }
+  } else if (zona === 'vale') {
+    const cc = ['#ffd84a', '#ff9fc4', '#ffffff', '#8fe0ff'];
+    for (let q = 0; q < 3; q++) { const fx = x + (q - 1) * s * 0.07, fy = y - (q % 2) * s * 0.015; ctx.strokeStyle = '#3f8a5a'; ctx.lineWidth = Math.max(1, s * 0.01); ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx, fy - s * 0.05); ctx.stroke(); ctx.fillStyle = cc[(q + v) % 4]; ctx.beginPath(); ctx.arc(fx, fy - s * 0.055, s * 0.02, 0, 7); ctx.fill(); }
   } else if (zona === 'savana') {
     if (v < 2) { ctx.strokeStyle = '#b8892f'; ctx.lineWidth = Math.max(1, s * 0.014); for (const dx of [-0.05, -0.02, 0.01, 0.045]) { ctx.beginPath(); ctx.moveTo(x + dx * s, y); ctx.lineTo(x + dx * s * 1.5 + Math.sin(relogio * 2 + dx * 20) * s * 0.012, y - s * 0.1 - Math.abs(dx) * s * 0.6); ctx.stroke(); } }
     else { ctx.fillStyle = '#b89a7a'; for (const [dx, rr] of [[-0.04, 0.025], [0.03, 0.018], [0.07, 0.012]]) { ctx.beginPath(); ctx.ellipse(x + dx * s, y, s * rr * 1.3, s * rr * 0.7, 0, 0, 7); ctx.fill(); } }
@@ -5614,6 +5778,27 @@ function fundo(base) {
       }
     }
     morroFundo(desl * 0.7, HOR + W * 0.01, W * 0.04, 8, 0.3, '#c0692f');
+  } else if (zf === 'vale') {
+    solFundo(W * 0.5, HOR * 0.58, W * 0.1, '#fff3c4', 'rgba(255,214,120,.6)');
+    for (const n of NUVENS) nuvemFundo(((n.x + relogio * n.v * 0.7) % 1.3) * W - W * 0.15 + desl * 0.1, HOR * n.y * 0.55, n.e * 0.8);
+    ctx.lineWidth = W * 0.012; ctx.globalAlpha = 0.5;
+    ['#ff8a8a', '#ffd166', '#7fe0a0', '#7fc8ff'].forEach((c, i) => { ctx.strokeStyle = c; ctx.beginPath(); ctx.arc(W * 0.78 + desl * 0.05, HOR + W * 0.02, W * (0.2 - i * 0.012), Math.PI * 1.05, Math.PI * 1.95); ctx.stroke(); });
+    ctx.globalAlpha = 1;
+    morroFundo(desl * 0.25, HOR - W * 0.03, W * 0.13, 3, 0.9, '#6cc2ae');
+    for (let q = 0; q < 3; q++) {
+      const ix = (((q * 0.37 * W * 1.4 + desl * 0.35) % (W * 1.4)) + W * 1.4) % (W * 1.4) - W * 0.2, iy = HOR * (0.3 + (q % 2) * 0.16) + Math.sin(relogio * 0.8 + q * 2) * W * 0.008, iw = W * (0.07 + q * 0.012);
+      ctx.fillStyle = '#9a6a44'; ctx.beginPath(); ctx.moveTo(ix - iw, iy); ctx.lineTo(ix + iw, iy); ctx.lineTo(ix, iy + iw * 0.9); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#7fcf8a'; ctx.beginPath(); ctx.ellipse(ix, iy, iw, iw * 0.22, 0, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#3f9a5a'; ctx.beginPath(); ctx.moveTo(ix - iw * 0.2, iy - iw * 0.1); ctx.lineTo(ix, iy - iw * 0.7); ctx.lineTo(ix + iw * 0.2, iy - iw * 0.1); ctx.closePath(); ctx.fill();
+    }
+    morroFundo(desl * 0.45, HOR, W * 0.07, 6, 1.7, '#4fae8e');
+    for (let q = 0; q < 4; q++) {
+      const ax = (((q * 0.31 * W * 1.5 + desl * 0.8) % (W * 1.5)) + W * 1.5) % (W * 1.5) - W * 0.2, ah = W * 0.05, aw = W * 0.03;
+      ctx.fillStyle = '#c8b894'; ctx.beginPath(); ctx.moveTo(ax - aw, HOR); ctx.lineTo(ax - aw, HOR - ah * 0.6); ctx.quadraticCurveTo(ax - aw, HOR - ah, ax, HOR - ah); ctx.quadraticCurveTo(ax + aw, HOR - ah, ax + aw, HOR - ah * 0.6); ctx.lineTo(ax + aw, HOR); ctx.lineTo(ax + aw * 0.55, HOR); ctx.lineTo(ax + aw * 0.55, HOR - ah * 0.55); ctx.quadraticCurveTo(ax + aw * 0.55, HOR - ah * 0.78, ax, HOR - ah * 0.78); ctx.quadraticCurveTo(ax - aw * 0.55, HOR - ah * 0.78, ax - aw * 0.55, HOR - ah * 0.55); ctx.lineTo(ax - aw * 0.55, HOR); ctx.closePath(); ctx.fill();
+    }
+    for (let q = 0; q < 8; q++) { const e = (relogio * 0.03 + q / 8) % 1, lx = (((q * 0.131 * W + desl * 0.4) % W) + W) % W, ly = HOR * (0.85 - e * 0.6); ctx.globalAlpha = (1 - e) * 0.85; ctx.fillStyle = '#ffb36b'; ctx.beginPath(); ctx.ellipse(lx, ly, W * 0.006, W * 0.009, 0, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    morroFundo(desl * 0.7, HOR + W * 0.01, W * 0.04, 8, 0.4, '#3f9a7a');
   } else if (zf === 'cristais') {
     for (const e of ESTRELAS) { ctx.globalAlpha = 0.5 + 0.5 * Math.sin(relogio * 2 + e.x * 30); ctx.fillStyle = '#f1e6ff'; ctx.fillRect(e.x * W, e.y * HOR * 0.8, e.r * W * 0.004, e.r * W * 0.004); }
     ctx.globalAlpha = 1;
@@ -5642,27 +5827,36 @@ function fundo(base) {
       ctx.fillStyle = ['#b58cff', '#57e0f0', '#ff8fcf'][q % 3]; ctx.beginPath(); ctx.moveTo(x, y - r * 1.6); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r * 1.6); ctx.lineTo(x - r, y); ctx.closePath(); ctx.fill();
     }
   } else if (zf === 'ruinas') {
-    for (const e of ESTRELAS) if (e.y < 0.5) { ctx.globalAlpha = 0.25 + 0.3 * Math.sin(relogio * 1.6 + e.x * 30); ctx.fillStyle = '#fff3dc'; ctx.fillRect(e.x * W, e.y * HOR, e.r * W * 0.004, e.r * W * 0.004); }
-    ctx.globalAlpha = 1;
-    solFundo(W * 0.72, HOR * 0.3, W * 0.06, '#fff8dc', 'rgba(255,240,200,.4)');
-    for (const n of NUVENS) nuvemFundo(((n.x + relogio * n.v * 0.5) % 1.3) * W - W * 0.15 + desl * 0.1, HOR * n.y * 0.7, n.e * 0.8);
-    morroFundo(desl * 0.25, HOR - W * 0.04, W * 0.15, 4, 0.5, '#4a8089');
-    { const tx = (((W * 0.45 + desl * 0.6) % (W * 1.8)) + W * 1.8) % (W * 1.8) - W * 0.4, ty = HOR - W * 0.02;
-      ctx.fillStyle = '#3c6f78'; ctx.beginPath(); ctx.ellipse(tx, ty + W * 0.01, W * 0.15, W * 0.04, 0, Math.PI, 0); ctx.fill();
-      ctx.fillStyle = '#d6cdb2'; ctx.fillRect(tx - W * 0.1, ty - W * 0.012, W * 0.2, W * 0.012); ctx.fillRect(tx - W * 0.09, ty - W * 0.024, W * 0.18, W * 0.012);
-      for (let c = 0; c < 6; c++) { if (c === 4) continue; ctx.fillRect(tx - W * 0.085 + c * W * 0.034, ty - W * 0.07, W * 0.009, W * 0.046); }
-      ctx.fillRect(tx - W * 0.09, ty - W * 0.078, W * 0.18, W * 0.008);
-      ctx.fillStyle = '#c4baa0'; ctx.beginPath(); ctx.moveTo(tx - W * 0.1, ty - W * 0.078); ctx.lineTo(tx, ty - W * 0.115); ctx.lineTo(tx + W * 0.1, ty - W * 0.078); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#7ff0b8'; ctx.globalAlpha = 0.5 + 0.3 * Math.sin(relogio * 2); ctx.beginPath(); ctx.arc(tx, ty - W * 0.09, W * 0.006, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
-    morroFundo(desl * 0.5, HOR, W * 0.08, 6, 1.7, '#35616b');
-    for (let q = 0; q < 12; q++) {
-      const x = (((q * 0.13 * W * 1.5 + desl * 1.1) % (W * 1.5)) + W * 1.5) % (W * 1.5) - W * 0.2, hh = W * (0.035 + (q % 3) * 0.012);
-      ctx.fillStyle = '#2b5058'; ctx.beginPath(); ctx.moveTo(x, HOR - hh); ctx.quadraticCurveTo(x + hh * 0.22, HOR - hh * 0.4, x + hh * 0.12, HOR); ctx.lineTo(x - hh * 0.12, HOR); ctx.quadraticCurveTo(x - hh * 0.22, HOR - hh * 0.4, x, HOR - hh); ctx.fill();
+    /* madrugada lendária: aurora, lua com anel, estátua colossal de gato, ilhas com ruínas e estrelas cadentes */
+    for (let q = 0; q < 70; q++) { const sx = ((q * 0.6180339 * 977) % 1) * W, sy = ((q * 0.7548776 * 613) % 1) * HOR * 0.8; ctx.globalAlpha = 0.3 + 0.6 * Math.abs(Math.sin(relogio * 1.3 + q)); ctx.fillStyle = q % 7 === 0 ? '#ffe9a0' : '#fff'; ctx.fillRect(sx, sy, Math.max(1, W * (q % 5 === 0 ? 0.006 : 0.003)), Math.max(1, W * (q % 5 === 0 ? 0.006 : 0.003))); }
+    ctx.globalAlpha = 1; ctx.lineCap = 'round';
+    [['rgba(90,255,200,.2)', 0.2], ['rgba(180,120,255,.2)', 0.3], ['rgba(255,150,210,.16)', 0.4]].forEach(([c, h], i) => { ctx.strokeStyle = c; ctx.lineWidth = W * 0.07; ctx.beginPath(); for (let x = -20; x <= W + 20; x += 10) { const y = HOR * h + Math.sin(x * 0.01 + relogio * 0.45 + i * 2.2) * W * 0.04; x === -20 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); });
+    { const mx = W * 0.74, my = HOR * 0.3, mr = W * 0.07;
+      ctx.fillStyle = 'rgba(255,230,160,.18)'; ctx.beginPath(); ctx.arc(mx, my, mr * 2.1, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fff3cf'; ctx.beginPath(); ctx.arc(mx, my, mr, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(210,180,140,.4)'; ctx.beginPath(); ctx.arc(mx - mr * 0.3, my - mr * 0.2, mr * 0.22, 0, 7); ctx.arc(mx + mr * 0.35, my + mr * 0.3, mr * 0.15, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,216,107,.8)'; ctx.lineWidth = Math.max(1, W * 0.005); ctx.beginPath(); ctx.ellipse(mx, my, mr * 1.9, mr * 0.45, -0.3, 0, 7); ctx.stroke(); }
+    { const sh = (relogio * 0.35) % 4; if (sh < 0.5) { const e = sh / 0.5, sx = W * (0.15 + e * 0.35), sy = HOR * (0.08 + e * 0.25); ctx.strokeStyle = 'rgba(255,255,255,' + (1 - e) + ')'; ctx.lineWidth = Math.max(1, W * 0.004); ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - W * 0.09, sy - HOR * 0.07); ctx.stroke(); } }
+    morroFundo(desl * 0.2, HOR - W * 0.04, W * 0.15, 4, 0.5, '#3a2f7a');
+    /* estátua colossal de gato sentado */
+    { const cx = (((W * 0.42 + desl * 0.55) % (W * 2)) + W * 2) % (W * 2) - W * 0.5, cy = HOR - W * 0.01, ch = W * 0.2, pul = 0.6 + 0.4 * Math.sin(relogio * 2);
+      ctx.fillStyle = '#2f2670'; ctx.beginPath(); ctx.moveTo(cx - ch * 0.36, cy); ctx.quadraticCurveTo(cx - ch * 0.4, cy - ch * 0.5, cx - ch * 0.17, cy - ch * 0.78); ctx.lineTo(cx - ch * 0.22, cy - ch * 1.12); ctx.lineTo(cx - ch * 0.07, cy - ch * 1.02); ctx.lineTo(cx + ch * 0.07, cy - ch * 1.02); ctx.lineTo(cx + ch * 0.22, cy - ch * 1.12); ctx.lineTo(cx + ch * 0.17, cy - ch * 0.78); ctx.quadraticCurveTo(cx + ch * 0.4, cy - ch * 0.5, cx + ch * 0.36, cy); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - ch * 1.02); ctx.lineTo(cx + ch * 0.22, cy - ch * 1.12); ctx.lineTo(cx + ch * 0.17, cy - ch * 0.78); ctx.quadraticCurveTo(cx + ch * 0.4, cy - ch * 0.5, cx + ch * 0.36, cy); ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = pul; ctx.fillStyle = '#ffe27a'; for (const d of [-1, 1]) { ctx.beginPath(); ctx.ellipse(cx + d * ch * 0.09, cy - ch * 0.86, ch * 0.035, ch * 0.05, 0, 0, 7); ctx.fill(); }
+      ctx.globalAlpha = 0.2 * pul; ctx.beginPath(); ctx.arc(cx, cy - ch * 0.86, ch * 0.28, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+    /* ilhas flutuantes com ruínas */
+    for (let q = 0; q < 3; q++) {
+      const ix = (((q * 0.41 * W * 1.5 + desl * 0.4) % (W * 1.5)) + W * 1.5) % (W * 1.5) - W * 0.25, iy = HOR * (0.38 + (q % 2) * 0.17) + Math.sin(relogio * 0.7 + q * 2) * W * 0.008, iw = W * (0.05 + q * 0.01);
+      ctx.fillStyle = '#3a2f7a'; ctx.beginPath(); ctx.moveTo(ix - iw, iy); ctx.lineTo(ix + iw, iy); ctx.lineTo(ix, iy + iw * 0.9); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#6a8a7a'; ctx.beginPath(); ctx.ellipse(ix, iy, iw, iw * 0.2, 0, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#d9cfb4'; for (const dx of [-0.4, 0, 0.4]) ctx.fillRect(ix + dx * iw - iw * 0.07, iy - iw * (dx === 0 ? 0.65 : 0.45), iw * 0.14, iw * (dx === 0 ? 0.65 : 0.45));
+      ctx.fillRect(ix - iw * 0.55, iy - iw * 0.72, iw * 1.1, iw * 0.08);
     }
-    { const nv = ctx.createLinearGradient(0, HOR - W * 0.06, 0, HOR); nv.addColorStop(0, 'rgba(255,235,210,0)'); nv.addColorStop(1, 'rgba(255,235,210,.4)'); ctx.fillStyle = nv; ctx.fillRect(0, HOR - W * 0.06, W, W * 0.06 + 2); }
-    for (let q = 0; q < 8; q++) {
-      const e = (relogio * 0.04 + q / 8) % 1, x = (((q * 0.137 * W + desl * 0.3) % W) + W) % W + Math.sin(relogio + q) * W * 0.01, y = HOR * (0.95 - e * 0.8), r = W * 0.007;
-      ctx.globalAlpha = (1 - e) * 0.9; ctx.fillStyle = '#ffd98a'; ctx.beginPath(); ctx.arc(x, y, r * 2.2, 0, 7); ctx.globalAlpha *= 0.3; ctx.fill(); ctx.globalAlpha = (1 - e) * 0.9; ctx.fillRect(x - r * 0.6, y - r, r * 1.2, r * 1.6);
+    morroFundo(desl * 0.5, HOR, W * 0.08, 6, 1.7, '#2a2260');
+    { const nv = ctx.createLinearGradient(0, HOR - W * 0.08, 0, HOR); nv.addColorStop(0, 'rgba(255,200,140,0)'); nv.addColorStop(1, 'rgba(255,200,140,.5)'); ctx.fillStyle = nv; ctx.fillRect(0, HOR - W * 0.08, W, W * 0.08); }
+    for (let q = 0; q < 14; q++) {
+      const e = (relogio * 0.05 + q / 14) % 1, x = (((q * 0.137 * W + desl * 0.3) % W) + W) % W + Math.sin(relogio + q) * W * 0.01, y = HOR * (0.97 - e * 0.85), r = W * 0.006;
+      ctx.globalAlpha = (1 - e) * 0.9; ctx.fillStyle = q % 2 ? '#ffd86b' : '#b79bff'; ctx.beginPath(); ctx.arc(x, y, r * 2.2, 0, 7); ctx.globalAlpha *= 0.3; ctx.fill(); ctx.globalAlpha = (1 - e) * 0.9; ctx.fillRect(x - r * 0.6, y - r * 0.6, r * 1.2, r * 1.2);
     }
     ctx.globalAlpha = 1;
   } else {
@@ -9592,8 +9786,9 @@ function selecionar(m, seguirCam) {
   sel = m; seguir = !!seguirCam;
   rosto($('fichaRosto'), m.g);
   $('fichaNome').textContent = ''; $('fichaNome').appendChild(nomeEl('span', '', m.g));
-  { const br = $('fichaRenomear'), pode = modoSala === 'santuario' && m.g.colecao && !m.g.secreto && !m.reg.pilot;
-    br.hidden = !pode; if (pode) br.innerHTML = ICO.lapis + Math.round(precoNome(m.g)).toLocaleString('pt-BR'); }
+  { const br = $('fichaRenomear'), livre = modoSala === 'casa' && !m.g.colecao && !m.g.secreto && !m.reg.pilot,
+      pago = (modoSala === 'santuario' || modoSala === 'casa') && m.g.colecao && !m.g.secreto && !m.reg.pilot, pode = livre || pago;
+    br.hidden = !pode; if (pago) br.innerHTML = ICO.lapis + Math.round(precoNome(m.g)).toLocaleString('pt-BR'); else if (livre) br.innerHTML = ICO.lapis + 'Nome'; }
   $('fichaRaca').textContent = (m.g.premio ? 'com guizo dourado · ' : '') + (m.g.piloto ? (m.g.extra ? m.g.raca + (m.g.sexo === 'f' ? ' · sua piloto' : ' · seu piloto') : (m.g.sexo === 'f' ? 'sua gata piloto' : 'seu gato piloto')) : m.g.raca + ' · ' + m.g.raridade + (m.g.filhote ? ' · filhote' : '') + (modoSala === 'casa' && !m.g.colecao ? ' · veio do abrigo' : modoSala === 'santuario' ? ' · rende ' + ingressoDe(m.g) * (m.g.premio ? 2 : 1) + '/h' + (m.g.premio ? ' (guizo)' : '') : ''));
   $('fichaFaz').textContent = atividade(m);
   rotuloDoar();
@@ -9648,7 +9843,7 @@ $('fichaCasa').addEventListener('click', () => {
 });
 function fecharFicha() { sel = null; seguir = false; $('ficha').hidden = true; }
 $('fichaFechar').addEventListener('click', fecharFicha);
-$('fichaRenomear').addEventListener('click', e => { e.stopPropagation(); if (sel) abrirNomeFelino(sel); });
+$('fichaRenomear').addEventListener('click', e => { e.stopPropagation(); if (!sel) return; if (sel.g.colecao) abrirNomeFelino(sel); else abrirNomeCasa(sel, null); });
 let doarArmado = 0;
 function rotuloDoar() { const b = $('fichaDoar'); b.classList.remove('alerta'); b.textContent = sel ? 'Doar +' + sel.g.pts * (sel.reg && sel.reg.pr ? 2 : 1) : 'Doar'; doarArmado = 0; }
 $('fichaDoar').addEventListener('click', () => {
@@ -10167,9 +10362,14 @@ $('fecharParc').addEventListener('click', () => { $('telaParc').hidden = true; a
 
 /* ----- santuário cheio: escolher o destino do felino novo ----- */
 let felTrocando = false;
+/* já tem um felino deste tipo no santuário ou em casa? */
+const possuiFel = r => save.sant.some(a => !a.fi && tipoFel(a) === tipoFel(r)) || save.casa.some(a => tipoFel(a) === tipoFel(r));
 function mostrarFilaFel() {
   const tela = $('telaFel');
   if (!save.felFila.length) { tela.hidden = true; felTrocando = false; return; }
+  /* repetidos primeiro (podem ser doados); os que você ainda não tem ficam por último */
+  if (!felTrocando) save.felFila = save.felFila.map((r, i) => [r, i, (!r.fi && !possuiFel(r)) ? 1 : 0]).sort((a, b) => (a[2] - b[2]) || (a[1] - b[1])).map(x => x[0]);
+  tela.querySelector('.felCard').classList.remove('felNovo'); const velho = tela.querySelector('.felSelo'); if (velho) velho.remove();
   const reg = save.felFila[0], g = gatoDe(reg), t = tipoRaca(reg.r), v = reg.fi && !(t && t.colecao) ? valorAdocao(reg) : valorNatureza(t);
   const grupo = save.felFila.filter(r => tipoFel(r) === tipoFel(reg)), n = grupo.length;
   const racas = new Set(save.felFila.map(tipoFel)).size;
@@ -10252,7 +10452,15 @@ function mostrarFilaFel() {
     const b3 = cria('button', 'sec', (n > 1 ? 'Todos para a natureza +' + v * n : 'Devolver à natureza +' + v)); b3.type = 'button';
     b3.insertAdjacentHTML('afterbegin', ICO.natureza);
     b3.addEventListener('click', () => { save.moedas += v * n; save.natureza[reg.r] = (save.natureza[reg.r] || 0) + n; tira(grupo, n); fim2(); });
-    op.appendChild(b1); op.appendChild(b2); op.appendChild(b3);
+    /* felino que você ainda não tem: não dá para doar sem querer (só se não houver nenhuma outra saída) */
+    const novo = !possuiFel(reg) && (vSant || vCasa || santAdultos());
+    op.appendChild(b1); op.appendChild(b2);
+    if (novo) {
+      tela.querySelector('.felCard').classList.add('felNovo');
+      const selo = cria('span', 'felSelo', 'Felino novo para você!'); selo.insertAdjacentHTML('afterbegin', ICO.santuario || ''); $('felTitulo').after(selo);
+      $('felTitulo').textContent = vSant ? 'Felino novo!' : 'Santuário cheio, mas ele é novo!';
+      $('felTexto').textContent = 'Você ainda não tem ' + g.raca + gz + '. Por isso ele não pode ser devolvido à natureza: mande para casa' + (santAdultos() ? ' ou troque por um felino do santuário.' : '.');
+    } else op.appendChild(b3);
     if (!vSant && santAdultos()) {
       const b4 = cria('button', 'sec trocaBtn', 'Trocar por um do santuário'); b4.type = 'button'; b4.insertAdjacentHTML('afterbegin', ICO.trocaFel);
       b4.addEventListener('click', () => { felTrocando = true; mostrarFilaFel(); });
@@ -10330,12 +10538,13 @@ function abrirNomeCasa(m, aoLevar) {
   const t = $('telaNome'), campo = $('nomeCampo'), nome = m.g.nome || m.reg.n || '';
   nomeTipo = 'casa'; nomeCasa = { reg: m.reg, g: m.g, fim: aoLevar }; nomeFel = null; nomeDepois = null;
   $('nomeIcone').innerHTML = ICO.lapis;
-  $('nomeTitulo').textContent = 'Levar ' + nome + ' para casa';
-  $('nomeTexto').textContent = 'Quer dar um nome novo? É de graça. Se preferir, é só manter o nome atual.';
+  const soNome = !aoLevar;
+  $('nomeTitulo').textContent = soNome ? 'Novo nome para ' + nome : 'Levar ' + nome + ' para casa';
+  $('nomeTexto').textContent = soNome ? 'Mudar o nome é de graça. Pode trocar quantas vezes quiser.' : 'Quer dar um nome novo? É de graça. Se preferir, é só manter o nome atual.';
   campo.maxLength = 16; campo.placeholder = nome; campo.value = nome;
   $('nomeConta').textContent = nome.length + '/16';
-  $('nomeSalvar').textContent = 'Levar para casa'; $('nomeSalvar').disabled = false;
-  $('nomePadrao').textContent = 'Manter “' + nome + '”'; $('nomePadrao').hidden = false; $('nomeCancelar').hidden = false;
+  $('nomeSalvar').textContent = soNome ? 'Salvar nome' : 'Levar para casa'; $('nomeSalvar').disabled = false;
+  $('nomePadrao').textContent = 'Manter “' + nome + '”'; $('nomePadrao').hidden = soNome; $('nomeCancelar').hidden = false;
   t.hidden = false;
   setTimeout(() => { try { campo.focus(); campo.select(); } catch (e) {} }, 250);
 }
@@ -10344,7 +10553,12 @@ function concluirNomeCasa(nome) {
   const novo = (nome || '').replace(/\s+/g, ' ').trim().slice(0, 16);
   if (novo && novo !== c.reg.n) { c.reg.n = novo; c.g.nome = novo; }
   $('telaNome').hidden = true; nomeCasa = null; nomeTipo = 'abrigo'; $('nomeSalvar').textContent = 'Salvar nome';
-  c.fim();
+  if (c.fim) { c.fim(); return; }
+  /* só renomear (gato que já mora em casa) */
+  salvar(); somMoeda();
+  const m = sel;
+  if (m && m.reg === c.reg) { selecionar(m, false); particula('texto', m.x, m.y - (m.ht || 0.2) * 0.9, { txt: c.g.nome, dur: 2 }); for (let q = 0; q < 5; q++) particula('estrela', m.x + rnd(-0.06, 0.06), m.y - (m.ht || 0.2) * rnd(0.3, 0.8), { dur: 1 }); }
+  montarListas();
 }
 function abrirNomeFelino(m) {
   const t = $('telaNome'), campo = $('nomeCampo'), pr = Math.round(precoNome(m.g)), rar = m.g.rc === 'mitico' ? 'mítico' : m.g.rc === 'lendario' ? 'lendário' : 'épico';
@@ -11786,7 +12000,7 @@ function abrirRegioes() { /* monta a lista de regiões dentro de Preparar patrul
     card.appendChild(topo);
     const det = cria('div', 'regDet');
     { const metas = METAS_EST[idx] || METAS_EST[0], linha = cria('div', 'regEstrelas'); linha.appendChild(estrelasEl(save.estrelas[idx] || 0, 0, metas));
-      const mb = save.melhorReg[idx]; linha.appendChild(cria('small', 'regMelhor', (save.estrelas[idx] || 0) >= 3 ? 'Completa!' : mb ? 'Melhor: ' + mb + ' pts' : ok ? 'Ainda sem pontos aqui' : '')); card.appendChild(linha);
+      reconciliarMelhor(); const mb = save.melhorReg[idx]; linha.appendChild(cria('small', 'regMelhor', (save.estrelas[idx] || 0) >= 3 ? 'Completa!' : mb ? 'Melhor: ' + mb + ' pts' : ok ? 'Ainda sem pontos aqui' : '')); card.appendChild(linha);
       const pl = cria('div', 'regPremios'); pl.appendChild(cria('small', '', 'Prêmios:'));
       for (let q = 0; q < 3; q++) { const pr = premioDaEstrela(idx, q); if (!pr) continue; const tem = (save.estrelas[idx] || 0) > q, it = cria('span', 'regPremio' + (tem ? ' ok' : '')); it.innerHTML = icoPremio(pr); it.title = ESTRELA_ORD[q] + ' estrela: ' + pr.nome; pl.appendChild(it); }
       det.appendChild(pl);
